@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="./image-slot.js"></script>
+<style>* { box-sizing: border-box; } body { margin: 0; }</style>
+</helmet>
+<div style="font-family: Inter, sans-serif; background: #ECECEE; min-height: 100vh; padding: 48px; color: #1A1A1A;">
+  <div style="max-width: 2400px; margin: 0 auto;">
+    <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #9A9A9A;">Communication</div>
+    <h1 style="font-size: 38px; font-weight: 700; letter-spacing: -0.03em; margin: 8px 0 6px;">Publicités Vivrio</h1>
+    <p style="font-size: 16px; color: #6B6B6B; margin: 0 0 8px; max-width: 640px;">Quatre formats prêts pour l'export. Déposez vos propres photos produits dans les emplacements (glisser-déposer) — ils remplacent les placeholders.</p>
+
+    <!-- Row 1: square + story -->
+    <div style="display: flex; gap: 56px; flex-wrap: wrap; align-items: flex-start; margin-top: 36px;">
+
+      <!-- SQUARE 1080x1080 -->
+      <div>
+        <div style="font-size: 13px; font-weight: 600; color: #6B6B6B; margin-bottom: 14px;">Post réseaux sociaux · 1080 × 1080</div>
+        <div style="width: 1080px; height: 1080px; background: #fff; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; padding: 72px;">
+          <div style="display: flex; align-items: center; gap: 16px;">
+            <svg viewBox="0 0 48 48" width="56" height="56"><path d="M24 41 C24 27 15 21 8.5 19 C8.5 31 16 39 24 41 Z" fill="#2E9460"/><path d="M24 41 C24 23 33 15 41 13 C41 29 31 39 24 41 Z" fill="#1E7A4D"/><path d="M24 43 L24 29" stroke="#176039" stroke-width="2.6" stroke-linecap="round"/></svg>
+            <span style="font-size: 40px; font-weight: 700; letter-spacing: -0.03em;">Vivrio</span>
+          </div>
+          <div style="position: relative; margin-top: 44px;">
+            <image-slot id="ad-sq" style="display:block; width: 936px; height: 380px;" shape="rounded" radius="20" placeholder="Photo produit (sacs d'igname, plantain…)"></image-slot>
+            <div style="position: absolute; top: 24px; left: 24px; background: #C24A1E; color: #fff; font-size: 24px; font-weight: 700; padding: 10px 20px; border-radius: 10px;">Jusqu'à -20% en gros</div>
+          </div>
+          <h2 style="font-size: 68px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.02; margin: 48px 0 0;">Vos vivriers en gros,<br>livrés à Abidjan.</h2>
+          <p style="font-size: 30px; color: #565656; line-height: 1.4; margin: 26px 0 0;">Plantain, igname, tomate, manioc — directement des coopératives vérifiées.</p>
+          <div style="flex: 1;"></div>
+          <div style="display: flex; align-items: center; justify-content: space-between;">
+            <div style="background: #1E7A4D; color: #fff; font-size: 30px; font-weight: 700; padding: 22px 40px; border-radius: 999px;">Commandez sur Vivrio</div>
+            <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 10px;">
+              <span style="font-size: 18px; color: #8A8A8A;">Paiement Mobile Money</span>
+              <div style="display: flex; gap: 8px;">
+                <span style="width: 16px; height: 16px; border-radius: 50%; background: #FF7900;"></span>
+                <span style="width: 16px; height: 16px; border-radius: 50%; background: #FFCC00;"></span>
+                <span style="width: 16px; height: 16px; border-radius: 50%; background: #0066B3;"></span>
+                <span style="width: 16px; height: 16px; border-radius: 50%; background: #1DC3F0;"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STORY 1080x1920 -->
+      <div>
+        <div style="font-size: 13px; font-weight: 600; color: #6B6B6B; margin-bottom: 14px;">Story / vertical · 1080 × 1920</div>
+        <div style="width: 1080px; height: 1920px; background: #1E7A4D; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; padding: 96px 80px;">
+          <div style="display: flex; align-items: center; gap: 18px;">
+            <svg viewBox="0 0 48 48" width="64" height="64"><path d="M24 41 C24 27 15 21 8.5 19 C8.5 31 16 39 24 41 Z" fill="#8FCBAB"/><path d="M24 41 C24 23 33 15 41 13 C41 29 31 39 24 41 Z" fill="#fff"/><path d="M24 43 L24 29" stroke="#8FCBAB" stroke-width="2.6" stroke-linecap="round"/></svg>
+            <span style="font-size: 48px; font-weight: 700; letter-spacing: -0.03em; color: #fff;">Vivrio</span>
+          </div>
+          <h2 style="font-size: 96px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.0; color: #fff; margin: 80px 0 0;">Achetez en gros. Payez moins.</h2>
+          <p style="font-size: 34px; color: rgba(255,255,255,0.85); line-height: 1.4; margin: 36px 0 0;">La marketplace des produits vivriers en Côte d'Ivoire.</p>
+          <div style="margin-top: 64px;">
+            <image-slot id="ad-story" style="display:block; width: 920px; height: 720px;" shape="rounded" radius="28" placeholder="Photo produit plein cadre"></image-slot>
+          </div>
+          <div style="flex: 1;"></div>
+          <div style="background: rgba(255,255,255,0.12); border-radius: 24px; padding: 40px 44px;">
+            <div style="font-size: 30px; font-weight: 600; color: #fff; margin-bottom: 20px;">Pourquoi Vivrio ?</div>
+            <div style="display: flex; flex-direction: column; gap: 18px;">
+              <div style="display: flex; align-items: center; gap: 16px; font-size: 28px; color: #fff;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#8FCBAB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Prix dégressifs sur les gros volumes</div>
+              <div style="display: flex; align-items: center; gap: 16px; font-size: 28px; color: #fff;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#8FCBAB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Paiement Mobile Money sécurisé</div>
+              <div style="display: flex; align-items: center; gap: 16px; font-size: 28px; color: #fff;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#8FCBAB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Vendeurs vérifiés près de chez vous</div>
+            </div>
+          </div>
+          <div style="background: #fff; color: #1E7A4D; font-size: 34px; font-weight: 700; text-align: center; padding: 30px; border-radius: 999px; margin-top: 32px;">Téléchargez l'app gratuitement</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BANNER 1200x300 -->
+    <div style="margin-top: 56px;">
+      <div style="font-size: 13px; font-weight: 600; color: #6B6B6B; margin-bottom: 14px;">Bannière web · 1200 × 300</div>
+      <div style="width: 1200px; height: 300px; background: #fff; border-radius: 8px; overflow: hidden; display: flex; align-items: center; border: 1px solid #E8E8EA;">
+        <div style="flex: 1; padding: 0 56px;">
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+            <svg viewBox="0 0 48 48" width="36" height="36"><path d="M24 41 C24 27 15 21 8.5 19 C8.5 31 16 39 24 41 Z" fill="#2E9460"/><path d="M24 41 C24 23 33 15 41 13 C41 29 31 39 24 41 Z" fill="#1E7A4D"/><path d="M24 43 L24 29" stroke="#176039" stroke-width="2.6" stroke-linecap="round"/></svg>
+            <span style="font-size: 28px; font-weight: 700; letter-spacing: -0.02em;">Vivrio</span>
+          </div>
+          <div style="font-size: 38px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05;">Plantain, igname, manioc — <span style="color: #1E7A4D;">en gros, au meilleur prix.</span></div>
+          <div style="display: flex; align-items: center; gap: 20px; margin-top: 22px;">
+            <span style="background: #1E7A4D; color: #fff; font-size: 18px; font-weight: 700; padding: 13px 26px; border-radius: 999px;">Commander maintenant</span>
+            <span style="font-size: 16px; color: #8A8A8A;">Mobile Money · Livraison 48h</span>
+          </div>
+        </div>
+        <div style="width: 360px; height: 100%; position: relative; flex-shrink: 0;">
+          <image-slot id="ad-banner" style="display:block; width: 100%; height: 100%;" shape="rect" placeholder="Photo produit"></image-slot>
+          <div style="position: absolute; top: 20px; left: 20px; background: #C24A1E; color: #fff; font-size: 18px; font-weight: 700; padding: 8px 16px; border-radius: 8px;">-20%</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FLYER A5 874x1240 -->
+    <div style="margin-top: 56px;">
+      <div style="font-size: 13px; font-weight: 600; color: #6B6B6B; margin-bottom: 14px;">Affiche / flyer A5 · 874 × 1240</div>
+      <div style="width: 874px; height: 1240px; background: #fff; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 2px 8px rgba(16,24,40,0.06);">
+        <!-- header band -->
+        <div style="background: #1E7A4D; padding: 44px 56px; display: flex; align-items: center; gap: 16px;">
+          <svg viewBox="0 0 48 48" width="48" height="48"><path d="M24 41 C24 27 15 21 8.5 19 C8.5 31 16 39 24 41 Z" fill="#8FCBAB"/><path d="M24 41 C24 23 33 15 41 13 C41 29 31 39 24 41 Z" fill="#fff"/><path d="M24 43 L24 29" stroke="#8FCBAB" stroke-width="2.6" stroke-linecap="round"/></svg>
+          <span style="font-size: 38px; font-weight: 700; letter-spacing: -0.02em; color: #fff;">Vivrio</span>
+        </div>
+        <div style="padding: 48px 56px; display: flex; flex-direction: column; flex: 1;">
+          <h2 style="font-size: 52px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin: 0;">Vendez vos récoltes. Achetez en gros.</h2>
+          <p style="font-size: 22px; color: #565656; line-height: 1.5; margin: 20px 0 0;">Vivrio met en relation directe les producteurs, coopératives et grossistes avec les acheteurs en gros partout en Côte d'Ivoire.</p>
+          <div style="margin: 32px 0;">
+            <image-slot id="ad-flyer" style="display:block; width: 762px; height: 300px;" shape="rounded" radius="18" placeholder="Photo marché / produits"></image-slot>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 20px;">
+            <div style="display: flex; align-items: center; gap: 18px;"><span style="width: 52px; height: 52px; border-radius: 12px; background: #E9F3EE; display: grid; place-items: center; flex-shrink: 0;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1E7A4D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.59 2.59A2 2 0 0 0 11.17 2H4a2 2 0 0 0-2 2v7.17a2 2 0 0 0 .59 1.42l9 9a2 2 0 0 0 2.83 0l7.17-7.17a2 2 0 0 0 0-2.83z"/><circle cx="7.5" cy="7.5" r="1"/></svg></span><span style="font-size: 24px; font-weight: 600;">Prix dégressifs sur les gros volumes</span></div>
+            <div style="display: flex; align-items: center; gap: 18px;"><span style="width: 52px; height: 52px; border-radius: 12px; background: #E9F3EE; display: grid; place-items: center; flex-shrink: 0;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1E7A4D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span><span style="font-size: 24px; font-weight: 600;">Paiement Mobile Money & à la livraison</span></div>
+            <div style="display: flex; align-items: center; gap: 18px;"><span style="width: 52px; height: 52px; border-radius: 12px; background: #E9F3EE; display: grid; place-items: center; flex-shrink: 0;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1E7A4D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h1"/><circle cx="7" cy="18" r="2"/><path d="M15 18H9"/><circle cx="17" cy="18" r="2"/><path d="M14 9h4l3 3v4a1 1 0 0 1-1 1h-1"/></svg></span><span style="font-size: 24px; font-weight: 600;">Livraison ou retrait chez le vendeur</span></div>
+          </div>
+          <div style="flex: 1;"></div>
+          <div style="display: flex; align-items: center; gap: 28px; border-top: 1px solid #E8E8EA; padding-top: 32px;">
+            <div style="width: 132px; height: 132px; border: 2px solid #1A1A1A; border-radius: 16px; display: grid; place-items: center; flex-shrink: 0;">
+              <svg width="92" height="92" viewBox="0 0 24 24" fill="#1A1A1A"><path d="M3 3h6v6H3zM5 5v2h2V5zM15 3h6v6h-6zM17 5v2h2V5zM3 15h6v6H3zM5 17v2h2v-2zM12 3h2v2h-2zM12 7h2v4h-2zM3 11h4v2H3zM9 11h2v2H9zM12 13h2v2h-2zM15 11h2v2h-2zM19 11h2v2h-2zM15 15h2v2h-2zM12 17h2v2h-2zM15 19h2v2h-2zM19 15h2v2h-2zM17 17h2v2h-2zM19 19h2v2h-2z"/></svg>
+            </div>
+            <div>
+              <div style="font-size: 26px; font-weight: 700;">Scannez pour télécharger</div>
+              <div style="font-size: 19px; color: #565656; margin-top: 4px;">Disponible sur smartphone · app.vivrio.ci</div>
+              <div style="display: flex; gap: 10px; margin-top: 14px; align-items: center;">
+                <span style="font-size: 15px; color: #8A8A8A;">Paiement&nbsp;:</span>
+                <span style="font-size: 14px; font-weight: 600; color: #1A1A1A;">Orange Money · MTN · Moov · Wave</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+</body>
+</html>

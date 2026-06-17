@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+</style>
+</helmet>
+<div style="font-family: Inter, sans-serif; background: #F7F7F8; color: #1A1A1A; min-height: 100vh; -webkit-font-smoothing: antialiased;">
+
+  <!-- ===== Header ===== -->
+  <div style="max-width: 1080px; margin: 0 auto; padding: 56px 32px 32px;">
+    <div style="display: flex; align-items: center; gap: 14px;">
+      <svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true">
+        <path d="M24 41 C24 27 15 21 8.5 19 C8.5 31 16 39 24 41 Z" fill="#2E9460"/>
+        <path d="M24 41 C24 23 33 15 41 13 C41 29 31 39 24 41 Z" fill="#1E7A4D"/>
+        <path d="M24 43 L24 29" stroke="#176039" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>
+      <div style="font-size: 26px; font-weight: 700; letter-spacing: -0.02em;">Vivrio</div>
+    </div>
+    <h1 style="font-size: 40px; font-weight: 700; letter-spacing: -0.03em; margin: 28px 0 10px;">Design System</h1>
+    <p style="font-size: 17px; line-height: 1.6; color: #565656; max-width: 620px; margin: 0;">Système épuré pour la marketplace de produits vivriers en gros. Sobriété, espace blanc, mobile-first. Une seule couleur d'accent, typographie Inter, iconographie linéaire.</p>
+  </div>
+
+  <div style="max-width: 1080px; margin: 0 auto; padding: 0 32px 80px; display: flex; flex-direction: column; gap: 20px;">
+
+    <!-- ===== Couleurs ===== -->
+    <section style="background: #fff; border: 1px solid #E8E8EA; border-radius: 16px; padding: 32px;">
+      <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #8A8A8A; margin-bottom: 4px;">01 — Fondations</div>
+      <h2 style="font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 24px;">Couleurs</h2>
+
+      <div style="font-size: 13px; font-weight: 600; color: #565656; margin-bottom: 12px;">Accent — Vert Vivrio (unique couleur d'action)</div>
+      <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 28px;">
+        <div style="border: 1px solid #E8E8EA; border-radius: 12px; overflow: hidden;"><div style="height: 72px; background: #E9F3EE;"></div><div style="padding: 10px 12px;"><div style="font-size: 13px; font-weight: 600;">Tint</div><div style="font-size: 12px; color: #8A8A8A;">#E9F3EE</div></div></div>
+        <div style="border: 1px solid #E8E8EA; border-radius: 12px; overflow: hidden;"><div style="height: 72px; background: #8FCBAB;"></div><div style="padding: 10px 12px;"><div style="font-size: 13px; font-weight: 600;">Soft</div><div style="font-size: 12px; color: #8A8A8A;">#8FCBAB</div></div></div>
+        <div style="border: 1px solid #E8E8EA; border-radius: 12px; overflow: hidden;"><div style="height: 72px; background: #1E7A4D;"></div><div style="padding: 10px 12px;"><div style="font-size: 13px; font-weight: 600;">Primary</div><div style="font-size: 12px; color: #8A8A8A;">#1E7A4D</div></div></div>
+        <div style="border: 1px solid #E8E8EA; border-radius: 12px; overflow: hidden;"><div style="height: 72px; background: #176039;"></div><div style="padding: 10px 12px;"><div style="font-size: 13px; font-weight: 600;">Hover</div><div style="font-size: 12px; color: #8A8A8A;">#176039</div></div></div>
+        <div style="border: 1px solid #E8E8EA; border-radius: 12px; overflow: hidden;"><div style="height: 72px; background: #114A2C;"></div><div style="padding: 10px 12px;"><div style="font-size: 13px; font-weight: 600;">Active</div><div style="font-size: 12px; color: #8A8A8A;">#114A2C</div></div></div>
+      </div>
+
+      <div style="font-size: 13px; font-weight: 600; color: #565656; margin-bottom: 12px;">Neutres</div>
+      <div style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-bottom: 28px;">
+        <div style="border: 1px solid #E8E8EA; border-radius: 12px; overflow: hidden;"><div style="height: 64px; background: #1A1A1A;"></div><div style="padding: 9px 11px;"><div style="font-size: 12px; font-weight: 600;">Ink</div><div style="font-size: 11px; color: #8A8A8A;">#1A1A1A</div></div></div>
+        <div style="border: 1px solid #E8E8EA; border-radius: 12px; overflow: hidden;"><div style="height: 64px; background: #565656;"></div><div style="padding: 9px 11px;"><div style="font-size: 12px; font-weight: 600;">Texte 2</div><div style="font-size: 11px; color: #8A8A8A;">#565656</div></div></div>
+        <div style="border: 1px solid #E8E8EA; border-radius: 12px; overflow: hidden;"><div style="height: 64px; background: #8A8A8A;"></div><div style="padding: 9px 11px;"><div style="font-size: 12px; font-weight: 600;">Muted</div><div style="font-size: 11px; color: #8A8A8A;">#8A8A8A</div></div></div>
+        <div style="border: 1px solid #E8E8EA; border-radius: 12px; overflow: hidden;"><div style="height: 64px; background: #E8E8EA;"></div><div style="padding: 9px 11px;"><div style="font-size: 12px; font-weight: 600;">Bordure</div><div style="font-size: 11px; color: #8A8A8A;">#E8E8EA</div></div></div>
+        <div style="border: 1px solid #E8E8EA; border-radius: 12px; overflow: hidden;"><div style="height: 64px; background: #F7F7F8;"></div><div style="padding: 9px 11px;"><div style="font-size: 12px; font-weight: 600;">Fond</div><div style="font-size: 11px; color: #8A8A8A;">#F7F7F8</div></div></div>
+        <div style="border: 1px solid #E8E8EA; border-radius: 12px; overflow: hidden;"><div style="height: 64px; background: #FFFFFF; border-bottom: 1px solid #E8E8EA;"></div><div style="padding: 9px 11px;"><div style="font-size: 12px; font-weight: 600;">Surface</div><div style="font-size: 11px; color: #8A8A8A;">#FFFFFF</div></div></div>
+      </div>
+
+      <div style="font-size: 13px; font-weight: 600; color: #565656; margin-bottom: 12px;">Sémantiques & promo <span style="font-weight: 400; color: #8A8A8A;">— usage parcimonieux, jamais comme action</span></div>
+      <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px;">
+        <div style="border: 1px solid #E8E8EA; border-radius: 12px; overflow: hidden;"><div style="height: 56px; background: #C24A1E;"></div><div style="padding: 9px 11px;"><div style="font-size: 12px; font-weight: 600;">Promo</div><div style="font-size: 11px; color: #8A8A8A;">#C24A1E</div></div></div>
+        <div style="border: 1px solid #E8E8EA; border-radius: 12px; overflow: hidden;"><div style="height: 56px; background: #FBF3E9;"></div><div style="padding: 9px 11px;"><div style="font-size: 12px; font-weight: 600;">Sable</div><div style="font-size: 11px; color: #8A8A8A;">#FBF3E9</div></div></div>
+        <div style="border: 1px solid #E8E8EA; border-radius: 12px; overflow: hidden;"><div style="height: 56px; background: #B8801C;"></div><div style="padding: 9px 11px;"><div style="font-size: 12px; font-weight: 600;">Attente</div><div style="font-size: 11px; color: #8A8A8A;">#B8801C</div></div></div>
+        <div style="border: 1px solid #E8E8EA; border-radius: 12px; overflow: hidden;"><div style="height: 56px; background: #3A5A78;"></div><div style="padding: 9px 11px;"><div style="font-size: 12px; font-weight: 600;">Expédié</div><div style="font-size: 11px; color: #8A8A8A;">#3A5A78</div></div></div>
+        <div style="border: 1px solid #E8E8EA; border-radius: 12px; overflow: hidden;"><div style="height: 56px; background: #C2453A;"></div><div style="padding: 9px 11px;"><div style="font-size: 12px; font-weight: 600;">Erreur</div><div style="font-size: 11px; color: #8A8A8A;">#C2453A</div></div></div>
+      </div>
+    </section>
+
+    <!-- ===== Typographie ===== -->
+    <section style="background: #fff; border: 1px solid #E8E8EA; border-radius: 16px; padding: 32px;">
+      <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #8A8A8A; margin-bottom: 4px;">02 — Fondations</div>
+      <h2 style="font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 8px;">Typographie</h2>
+      <p style="font-size: 14px; color: #565656; margin: 0 0 24px;">Inter — une seule famille, sans-serif neutre. Hiérarchie courte, lisible sur petits écrans et connexions lentes.</p>
+      <div style="display: flex; flex-direction: column; gap: 18px;">
+        <div style="display: flex; align-items: baseline; gap: 20px; border-bottom: 1px solid #F0F0F1; padding-bottom: 16px;"><div style="width: 130px; font-size: 12px; color: #8A8A8A; flex-shrink: 0;">Display · 32/700</div><div style="font-size: 32px; font-weight: 700; letter-spacing: -0.03em;">Produits vivriers en gros</div></div>
+        <div style="display: flex; align-items: baseline; gap: 20px; border-bottom: 1px solid #F0F0F1; padding-bottom: 16px;"><div style="width: 130px; font-size: 12px; color: #8A8A8A; flex-shrink: 0;">Titre · 22/700</div><div style="font-size: 22px; font-weight: 700; letter-spacing: -0.02em;">Plantain, igname, manioc</div></div>
+        <div style="display: flex; align-items: baseline; gap: 20px; border-bottom: 1px solid #F0F0F1; padding-bottom: 16px;"><div style="width: 130px; font-size: 12px; color: #8A8A8A; flex-shrink: 0;">Sous-titre · 17/600</div><div style="font-size: 17px; font-weight: 600;">Prix dégressif selon la quantité</div></div>
+        <div style="display: flex; align-items: baseline; gap: 20px; border-bottom: 1px solid #F0F0F1; padding-bottom: 16px;"><div style="width: 130px; font-size: 12px; color: #8A8A8A; flex-shrink: 0;">Corps · 15/400</div><div style="font-size: 15px; font-weight: 400; color: #1A1A1A;">Commandez en grande quantité directement auprès des grossistes et coopératives.</div></div>
+        <div style="display: flex; align-items: baseline; gap: 20px;"><div style="width: 130px; font-size: 12px; color: #8A8A8A; flex-shrink: 0;">Légende · 13/500</div><div style="font-size: 13px; font-weight: 500; color: #8A8A8A;">Sac de 25 kg · Disponible à Bouaké</div></div>
+      </div>
+    </section>
+
+    <!-- ===== Icônes ===== -->
+    <section style="background: #fff; border: 1px solid #E8E8EA; border-radius: 16px; padding: 32px;">
+      <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #8A8A8A; margin-bottom: 4px;">03 — Fondations</div>
+      <h2 style="font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 8px;">Iconographie</h2>
+      <p style="font-size: 14px; color: #565656; margin: 0 0 24px;">Lucide — linéaire, trait 1.75px, discrète. Couleur héritée du texte.</p>
+      <div style="display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px;">
+        {{ iconGrid }}
+      </div>
+    </section>
+
+    <!-- ===== Boutons ===== -->
+    <section style="background: #fff; border: 1px solid #E8E8EA; border-radius: 16px; padding: 32px;">
+      <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #8A8A8A; margin-bottom: 4px;">04 — Composants</div>
+      <h2 style="font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 24px;">Boutons</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 20px;">
+        <button style="font-family: inherit; font-size: 15px; font-weight: 600; color: #fff; background: #1E7A4D; border: none; border-radius: 10px; padding: 12px 20px; cursor: pointer;" style-hover="{{ btnPrimaryHover }}">Commander</button>
+        <button style="font-family: inherit; font-size: 15px; font-weight: 600; color: #1A1A1A; background: #fff; border: 1px solid #DADADC; border-radius: 10px; padding: 12px 20px; cursor: pointer;" style-hover="{{ btnSecHover }}">Ajouter au panier</button>
+        <button style="font-family: inherit; font-size: 15px; font-weight: 600; color: #1E7A4D; background: transparent; border: none; border-radius: 10px; padding: 12px 12px; cursor: pointer;" style-hover="{{ btnGhostHover }}">Voir le vendeur</button>
+        <button style="font-family: inherit; font-size: 15px; font-weight: 600; color: #C2453A; background: #fff; border: 1px solid #EAD2CF; border-radius: 10px; padding: 12px 20px; cursor: pointer;">Annuler la commande</button>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 20px;">
+        <button style="font-family: inherit; font-size: 13px; font-weight: 600; color: #fff; background: #1E7A4D; border: none; border-radius: 8px; padding: 8px 14px; cursor: pointer;">Petit</button>
+        <button style="font-family: inherit; font-size: 15px; font-weight: 600; color: #fff; background: #1E7A4D; border: none; border-radius: 10px; padding: 12px 20px; cursor: pointer;">Moyen</button>
+        <button style="font-family: inherit; font-size: 16px; font-weight: 600; color: #fff; background: #1E7A4D; border: none; border-radius: 12px; padding: 15px 24px; cursor: pointer;">Grand (CTA mobile)</button>
+        <button style="display: inline-flex; align-items: center; gap: 8px; font-family: inherit; font-size: 15px; font-weight: 600; color: #fff; background: #1E7A4D; border: none; border-radius: 10px; padding: 12px 20px; cursor: pointer;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>Avec icône</button>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
+        <button disabled style="font-family: inherit; font-size: 15px; font-weight: 600; color: #fff; background: #B7D4C4; border: none; border-radius: 10px; padding: 12px 20px;">Désactivé</button>
+        <button style="font-family: inherit; font-size: 16px; font-weight: 600; color: #fff; background: #1E7A4D; border: none; border-radius: 12px; padding: 15px 24px; width: 280px; cursor: pointer;">Bouton pleine largeur</button>
+      </div>
+    </section>
+
+    <!-- ===== Formulaires ===== -->
+    <section style="background: #fff; border: 1px solid #E8E8EA; border-radius: 16px; padding: 32px;">
+      <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #8A8A8A; margin-bottom: 4px;">05 — Composants</div>
+      <h2 style="font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 24px;">Formulaires</h2>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px;">
+        <div style="display: flex; flex-direction: column; gap: 18px;">
+          <div>
+            <label style="display: block; font-size: 13px; font-weight: 600; color: #1A1A1A; margin-bottom: 7px;">Numéro de téléphone</label>
+            <input value="+225 07 00 00 00 00" style="font-family: inherit; font-size: 15px; width: 100%; padding: 12px 14px; border: 1px solid #DADADC; border-radius: 10px; color: #1A1A1A; outline: none;" style-focus="{{ inputFocus }}">
+          </div>
+          <div>
+            <label style="display: block; font-size: 13px; font-weight: 600; color: #1A1A1A; margin-bottom: 7px;">Catégorie</label>
+            <div style="position: relative;">
+              <select style="appearance: none; font-family: inherit; font-size: 15px; width: 100%; padding: 12px 14px; border: 1px solid #DADADC; border-radius: 10px; color: #1A1A1A; background: #fff; outline: none; cursor: pointer;"><option>Tubercules &amp; racines</option><option>Céréales</option><option>Légumes</option></select>
+              <svg style="position: absolute; right: 14px; top: 50%; transform: translateY(-50%); pointer-events: none;" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A8A8A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </div>
+          </div>
+          <div>
+            <label style="display: block; font-size: 13px; font-weight: 600; color: #1A1A1A; margin-bottom: 7px;">Recherche</label>
+            <div style="position: relative;">
+              <svg style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%);" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A8A8A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input placeholder="Rechercher un produit, un vendeur…" style="font-family: inherit; font-size: 15px; width: 100%; padding: 12px 14px 12px 42px; border: 1px solid #DADADC; border-radius: 999px; color: #1A1A1A; outline: none; background: #F7F7F8;">
+            </div>
+          </div>
+          <div>
+            <label style="display: block; font-size: 13px; font-weight: 600; color: #C2453A; margin-bottom: 7px;">Email (erreur)</label>
+            <input value="acheteur@" style="font-family: inherit; font-size: 15px; width: 100%; padding: 12px 14px; border: 1px solid #C2453A; border-radius: 10px; color: #1A1A1A; outline: none;">
+            <div style="font-size: 12px; color: #C2453A; margin-top: 6px;">Adresse email invalide.</div>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 22px;">
+          <div>
+            <label style="display: block; font-size: 13px; font-weight: 600; color: #1A1A1A; margin-bottom: 7px;">Quantité (sélecteur)</label>
+            <div style="display: inline-flex; align-items: center; border: 1px solid #DADADC; border-radius: 10px; overflow: hidden;">
+              <button style="font-family: inherit; width: 44px; height: 44px; border: none; background: #fff; cursor: pointer; display: grid; place-items: center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+              <div style="width: 56px; text-align: center; font-size: 16px; font-weight: 600; border-left: 1px solid #E8E8EA; border-right: 1px solid #E8E8EA; padding: 11px 0;">10</div>
+              <button style="font-family: inherit; width: 44px; height: 44px; border: none; background: #fff; cursor: pointer; display: grid; place-items: center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+            </div>
+            <span style="font-size: 13px; color: #8A8A8A; margin-left: 10px;">sacs · 25 kg</span>
+          </div>
+          <div>
+            <div style="font-size: 13px; font-weight: 600; color: #1A1A1A; margin-bottom: 10px;">Type de commande (segmenté)</div>
+            <div style="display: inline-flex; background: #F0F0F1; border-radius: 10px; padding: 3px;">
+              <div style="font-size: 14px; font-weight: 600; color: #1A1A1A; background: #fff; border-radius: 8px; padding: 8px 18px; box-shadow: 0 1px 2px rgba(0,0,0,0.06);">Immédiate</div>
+              <div style="font-size: 14px; font-weight: 500; color: #8A8A8A; padding: 8px 18px;">Précommande</div>
+            </div>
+          </div>
+          <div>
+            <div style="font-size: 13px; font-weight: 600; color: #1A1A1A; margin-bottom: 12px;">Cases & options</div>
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              <label style="display: flex; align-items: center; gap: 10px; font-size: 15px; cursor: pointer;"><span style="width: 20px; height: 20px; border-radius: 6px; background: #1E7A4D; display: grid; place-items: center;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Paiement Mobile Money</label>
+              <label style="display: flex; align-items: center; gap: 10px; font-size: 15px; cursor: pointer; color: #565656;"><span style="width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid #DADADC;"></span>Paiement à la livraison</label>
+              <label style="display: flex; align-items: center; gap: 10px; font-size: 15px; cursor: pointer;"><span style="width: 38px; height: 22px; border-radius: 999px; background: #1E7A4D; position: relative;"><span style="position: absolute; top: 2px; right: 2px; width: 18px; height: 18px; border-radius: 50%; background: #fff;"></span></span>Notifications de commande</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Badges & statuts ===== -->
+    <section style="background: #fff; border: 1px solid #E8E8EA; border-radius: 16px; padding: 32px;">
+      <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #8A8A8A; margin-bottom: 4px;">06 — Composants</div>
+      <h2 style="font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 24px;">Badges & statuts</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px;">
+        <span style="font-size: 12px; font-weight: 600; color: #C24A1E; background: #FBF3E9; border-radius: 6px; padding: 5px 10px;">-15% en gros</span>
+        <span style="font-size: 12px; font-weight: 600; color: #3A5A78; background: #EAF0F5; border-radius: 6px; padding: 5px 10px;">Précommande</span>
+        <span style="font-size: 12px; font-weight: 600; color: #1E7A4D; background: #E9F3EE; border-radius: 6px; padding: 5px 10px;">En stock</span>
+        <span style="font-size: 12px; font-weight: 600; color: #C2453A; background: #FBECEA; border-radius: 6px; padding: 5px 10px;">Rupture</span>
+        <span style="display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; color: #1E7A4D; background: #E9F3EE; border-radius: 6px; padding: 5px 10px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>Vendeur vérifié</span>
+      </div>
+      <div style="font-size: 13px; font-weight: 600; color: #565656; margin-bottom: 12px;">Statuts de commande</div>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+        <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: #8A8A8A; background: #F2F2F3; border-radius: 999px; padding: 6px 12px;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #8A8A8A;"></span>En attente</span>
+        <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: #1E7A4D; background: #E9F3EE; border-radius: 999px; padding: 6px 12px;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #1E7A4D;"></span>Confirmée</span>
+        <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: #B8801C; background: #FBF3E9; border-radius: 999px; padding: 6px 12px;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #B8801C;"></span>En préparation</span>
+        <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: #3A5A78; background: #EAF0F5; border-radius: 999px; padding: 6px 12px;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #3A5A78;"></span>Expédiée</span>
+        <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: #fff; background: #1E7A4D; border-radius: 999px; padding: 6px 12px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Livrée</span>
+      </div>
+    </section>
+
+    <!-- ===== Composants riches ===== -->
+    <section style="background: #fff; border: 1px solid #E8E8EA; border-radius: 16px; padding: 32px;">
+      <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #8A8A8A; margin-bottom: 4px;">07 — Composants</div>
+      <h2 style="font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 24px;">Cartes & listes</h2>
+      <div style="display: grid; grid-template-columns: 240px 1fr; gap: 28px; align-items: start;">
+
+        <!-- Product card -->
+        <div style="border: 1px solid #E8E8EA; border-radius: 14px; overflow: hidden; background: #fff;">
+          <div style="position: relative; aspect-ratio: 1; background: #F0F0F1; display: grid; place-items: center;">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C2C2C5" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>
+            <span style="position: absolute; top: 10px; left: 10px; font-size: 11px; font-weight: 600; color: #C24A1E; background: #FBF3E9; border-radius: 6px; padding: 4px 8px;">-15%</span>
+          </div>
+          <div style="padding: 12px 14px;">
+            <div style="font-size: 15px; font-weight: 600; line-height: 1.3;">Igname Kponan</div>
+            <div style="font-size: 12px; color: #8A8A8A; margin: 3px 0 8px;">Coop. Bouaké · Vérifié</div>
+            <div style="display: flex; align-items: baseline; gap: 6px;"><span style="font-size: 18px; font-weight: 700; color: #1A1A1A;">8 500</span><span style="font-size: 12px; color: #8A8A8A;">FCFA / sac</span></div>
+            <div style="font-size: 12px; color: #1E7A4D; font-weight: 600; margin-top: 2px;">dès 6 500 en gros</div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 20px;">
+          <!-- Price tier table -->
+          <div style="border: 1px solid #E8E8EA; border-radius: 12px; overflow: hidden;">
+            <div style="font-size: 13px; font-weight: 600; padding: 12px 16px; border-bottom: 1px solid #E8E8EA; background: #FAFAFB;">Prix dégressif par palier</div>
+            <div style="display: flex; justify-content: space-between; padding: 12px 16px; font-size: 14px; border-bottom: 1px solid #F0F0F1;"><span style="color: #565656;">1 – 5 sacs</span><span style="font-weight: 600;">8 500 FCFA</span></div>
+            <div style="display: flex; justify-content: space-between; padding: 12px 16px; font-size: 14px; border-bottom: 1px solid #F0F0F1;"><span style="color: #565656;">6 – 20 sacs</span><span style="font-weight: 600;">7 500 FCFA</span></div>
+            <div style="display: flex; justify-content: space-between; padding: 12px 16px; font-size: 14px; background: #E9F3EE;"><span style="color: #1E7A4D; font-weight: 600;">21+ sacs</span><span style="font-weight: 700; color: #1E7A4D;">6 500 FCFA</span></div>
+          </div>
+          <!-- Vendor row + rating -->
+          <div style="display: flex; align-items: center; gap: 12px; border: 1px solid #E8E8EA; border-radius: 12px; padding: 14px 16px;">
+            <div style="width: 44px; height: 44px; border-radius: 50%; background: #E9F3EE; color: #1E7A4D; display: grid; place-items: center; font-weight: 700; font-size: 16px;">CB</div>
+            <div style="flex: 1;">
+              <div style="display: flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 600;">Coopérative de Bouaké<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1E7A4D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></div>
+              <div style="display: flex; align-items: center; gap: 4px; margin-top: 3px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="#1E7A4D" stroke="none"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+                <span style="font-size: 13px; font-weight: 600;">4,8</span><span style="font-size: 13px; color: #8A8A8A;">· 126 ventes</span>
+              </div>
+            </div>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8A8A8A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </div>
+          <!-- Message bubbles -->
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <div style="align-self: flex-start; max-width: 75%; background: #F0F0F1; color: #1A1A1A; font-size: 14px; padding: 10px 14px; border-radius: 14px 14px 14px 4px;">Bonjour, le plantain est-il disponible cette semaine ?</div>
+            <div style="align-self: flex-end; max-width: 75%; background: #1E7A4D; color: #fff; font-size: 14px; padding: 10px 14px; border-radius: 14px 14px 4px 14px;">Oui, 40 régimes prêts. Précommande livrée vendredi.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter chips + bottom nav -->
+      <div style="margin-top: 28px;">
+        <div style="font-size: 13px; font-weight: 600; color: #565656; margin-bottom: 12px;">Filtres (chips)</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px;">
+          <span style="font-size: 13px; font-weight: 600; color: #fff; background: #1A1A1A; border-radius: 999px; padding: 8px 14px;">Tous</span>
+          <span style="font-size: 13px; font-weight: 500; color: #1A1A1A; background: #fff; border: 1px solid #DADADC; border-radius: 999px; padding: 8px 14px;">Tubercules</span>
+          <span style="font-size: 13px; font-weight: 500; color: #1A1A1A; background: #fff; border: 1px solid #DADADC; border-radius: 999px; padding: 8px 14px;">Légumes</span>
+          <span style="font-size: 13px; font-weight: 500; color: #1A1A1A; background: #fff; border: 1px solid #DADADC; border-radius: 999px; padding: 8px 14px;">Céréales</span>
+          <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; color: #1A1A1A; background: #fff; border: 1px solid #DADADC; border-radius: 999px; padding: 8px 14px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>Filtres</span>
+        </div>
+        <div style="font-size: 13px; font-weight: 600; color: #565656; margin-bottom: 12px;">Barre de navigation mobile</div>
+        <div style="max-width: 380px; display: flex; justify-content: space-around; border: 1px solid #E8E8EA; border-radius: 16px; padding: 10px 8px; background: #fff;">
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 4px; color: #1E7A4D;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span style="font-size: 10px; font-weight: 600;">Accueil</span></div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 4px; color: #8A8A8A;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span style="font-size: 10px; font-weight: 500;">Recherche</span></div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 4px; color: #8A8A8A;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg><span style="font-size: 10px; font-weight: 500;">Panier</span></div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 4px; color: #8A8A8A;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A5 5 0 0 1 4 12.5a5 5 0 0 1 4.5-3 4 4 0 0 1 7 0 5 5 0 0 1 4.5 3A5 5 0 0 1 16 20"/></svg><span style="font-size: 10px; font-weight: 500;">Messages</span></div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 4px; color: #8A8A8A;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg><span style="font-size: 10px; font-weight: 500;">Compte</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Rayons / espace ===== -->
+    <section style="background: #fff; border: 1px solid #E8E8EA; border-radius: 16px; padding: 32px;">
+      <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #8A8A8A; margin-bottom: 4px;">08 — Fondations</div>
+      <h2 style="font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 24px;">Rayons, espacement & ombres</h2>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px;">
+        <div>
+          <div style="font-size: 13px; font-weight: 600; color: #565656; margin-bottom: 14px;">Rayons d'angle</div>
+          <div style="display: flex; align-items: flex-end; gap: 16px;">
+            <div style="text-align: center;"><div style="width: 56px; height: 56px; background: #E9F3EE; border: 1px solid #CDE5D8; border-radius: 8px;"></div><div style="font-size: 11px; color: #8A8A8A; margin-top: 6px;">8 · contrôles</div></div>
+            <div style="text-align: center;"><div style="width: 56px; height: 56px; background: #E9F3EE; border: 1px solid #CDE5D8; border-radius: 12px;"></div><div style="font-size: 11px; color: #8A8A8A; margin-top: 6px;">12 · cartes</div></div>
+            <div style="text-align: center;"><div style="width: 56px; height: 56px; background: #E9F3EE; border: 1px solid #CDE5D8; border-radius: 16px;"></div><div style="font-size: 11px; color: #8A8A8A; margin-top: 6px;">16 · feuilles</div></div>
+            <div style="text-align: center;"><div style="width: 56px; height: 56px; background: #E9F3EE; border: 1px solid #CDE5D8; border-radius: 999px;"></div><div style="font-size: 11px; color: #8A8A8A; margin-top: 6px;">999 · pills</div></div>
+          </div>
+        </div>
+        <div>
+          <div style="font-size: 13px; font-weight: 600; color: #565656; margin-bottom: 14px;">Élévation <span style="font-weight: 400; color: #8A8A8A;">— très légère, réservée aux superpositions</span></div>
+          <div style="display: flex; gap: 18px;">
+            <div style="text-align: center;"><div style="width: 80px; height: 56px; background: #fff; border: 1px solid #E8E8EA; border-radius: 12px;"></div><div style="font-size: 11px; color: #8A8A8A; margin-top: 6px;">Bordure seule</div></div>
+            <div style="text-align: center;"><div style="width: 80px; height: 56px; background: #fff; border-radius: 12px; box-shadow: 0 1px 2px rgba(16,24,40,0.06);"></div><div style="font-size: 11px; color: #8A8A8A; margin-top: 6px;">Niveau 1</div></div>
+            <div style="text-align: center;"><div style="width: 80px; height: 56px; background: #fff; border-radius: 12px; box-shadow: 0 6px 20px rgba(16,24,40,0.10);"></div><div style="font-size: 11px; color: #8A8A8A; margin-top: 6px;">Modale / tiroir</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div style="text-align: center; font-size: 13px; color: #8A8A8A; padding-top: 8px;">Vivrio · Design System v1 — épuré, mobile-first, conforme au cahier des charges</div>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const icons = [
+      ['Accueil','m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z|M9 22V12h6v10'],
+      ['Recherche','circle:11,11,8|m21 21-4.3-4.3'],
+      ['Panier','circle:8,21,1|circle:19,21,1|M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12'],
+      ['Boutique','M2 7l2-4h16l2 4|M4 7v13a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V7|M2 7h20'],
+      ['Camion','M14 18V6a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h1|circle:7,18,2|M15 18H9|circle:17,18,2|M14 9h4l3 3v4a1 1 0 0 1-1 1h-1'],
+      ['Colis','M16.5 9.4 7.5 4.21|M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z|M3.3 7 12 12l8.7-5|M12 22V12'],
+      ['Localisation','M20 10c0 4.4-8 12-8 12s-8-7.6-8-12a8 8 0 0 1 16 0|circle:12,10,3'],
+      ['Étoile','m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z'],
+      ['Coeur','M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z'],
+      ['Message','M7.9 20A5 5 0 0 1 4 12.5a5 5 0 0 1 4.5-3 4 4 0 0 1 7 0 5 5 0 0 1 4.5 3A5 5 0 0 1 16 20'],
+      ['Cloche','M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9|M10.3 21a1.94 1.94 0 0 0 3.4 0'],
+      ['Compte','circle:12,8,4|M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2'],
+      ['Carte','rect:2,5,20,14,2|M2 10h20'],
+      ['Téléphone','M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z'],
+      ['Étiquette','M12.59 2.59A2 2 0 0 0 11.17 2H4a2 2 0 0 0-2 2v7.17a2 2 0 0 0 .59 1.42l9 9a2 2 0 0 0 2.83 0l7.17-7.17a2 2 0 0 0 0-2.83z|circle:7.5,7.5,0.5'],
+      ['Filtres','polygon:22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3'],
+    ];
+    const sw = (d) => {
+      const parts = d.split('|').map(seg => {
+        if (seg.startsWith('circle:')) { const [cx,cy,r]=seg.slice(7).split(','); return React.createElement('circle',{cx,cy,r,key:seg}); }
+        if (seg.startsWith('rect:')) { const [x,y,w,h,rx]=seg.slice(5).split(','); return React.createElement('rect',{x,y,width:w,height:h,rx,key:seg}); }
+        if (seg.startsWith('polygon:')) { return React.createElement('polygon',{points:seg.slice(8),key:seg}); }
+        return React.createElement('path',{d:seg,key:seg});
+      });
+      return React.createElement('svg',{width:22,height:22,viewBox:'0 0 24 24',fill:'none',stroke:'#1A1A1A',strokeWidth:1.75,strokeLinecap:'round',strokeLinejoin:'round'},parts);
+    };
+    const iconGrid = icons.map(([name,d],i) =>
+      React.createElement('div',{key:i,style:{display:'flex',flexDirection:'column',alignItems:'center',gap:8,padding:'16px 6px',borderRadius:10}},
+        sw(d),
+        React.createElement('span',{style:{fontSize:11,color:'#8A8A8A'}},name)
+      )
+    );
+    return {
+      iconGrid,
+      btnPrimaryHover: { background: '#176039' },
+      btnSecHover: { background: '#F7F7F8' },
+      btnGhostHover: { background: '#E9F3EE' },
+      inputFocus: { border: '1px solid #1E7A4D', boxShadow: '0 0 0 3px rgba(30,122,77,0.12)' },
+    };
+  }
+}
+</script>
+</body>
+</html>

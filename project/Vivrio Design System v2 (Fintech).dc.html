@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  .tnum { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+</style>
+</helmet>
+<div style="font-family: Inter, sans-serif; background: #F5F7F6; color: #0E1512; min-height: 100vh; -webkit-font-smoothing: antialiased;">
+
+  <!-- ===== Header (dark hero) ===== -->
+  <div style="background: linear-gradient(135deg, #0E7C52 0%, #0B1512 78%); padding: 56px 32px 48px;">
+    <div style="max-width: 1080px; margin: 0 auto;">
+      <div style="display: flex; align-items: center; gap: 13px;">
+        <svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true"><path d="M24 41 C24 27 15 21 8.5 19 C8.5 31 16 39 24 41 Z" fill="#7DEBB0"/><path d="M24 41 C24 23 33 15 41 13 C41 29 31 39 24 41 Z" fill="#fff"/><path d="M24 43 L24 29" stroke="#7DEBB0" stroke-width="2.6" stroke-linecap="round"/></svg>
+        <div style="font-size: 25px; font-weight: 700; letter-spacing: -0.02em; color: #fff;">Vivrio</div>
+        <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #0B1512; background: #7DEBB0; border-radius: 999px; padding: 4px 10px; margin-left: 4px;">Fintech</span>
+      </div>
+      <h1 style="font-size: 42px; font-weight: 800; letter-spacing: -0.035em; margin: 28px 0 12px; color: #fff;">Design System</h1>
+      <p style="font-size: 17px; line-height: 1.6; color: rgba(255,255,255,0.72); max-width: 640px; margin: 0;">Registre fintech&nbsp;: émeraude vif, surfaces sombres pour les données financières, chiffres tabulaires, et composants centrés sur le paiement Mobile Money, le séquestre et les commissions.</p>
+    </div>
+  </div>
+
+  <div style="max-width: 1080px; margin: -28px auto 0; padding: 0 32px 80px; display: flex; flex-direction: column; gap: 20px;">
+
+    <!-- ===== Couleurs ===== -->
+    <section style="background: #fff; border: 1px solid #E7EAE8; border-radius: 18px; padding: 32px; box-shadow: 0 8px 28px rgba(11,21,18,0.06);">
+      <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #98A29C; margin-bottom: 4px;">01 — Fondations</div>
+      <h2 style="font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 24px;">Couleurs</h2>
+
+      <div style="font-size: 13px; font-weight: 600; color: #5B6660; margin-bottom: 12px;">Émeraude — accent de marque & d'action</div>
+      <div style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-bottom: 28px;">
+        <div style="border: 1px solid #E7EAE8; border-radius: 12px; overflow: hidden;"><div style="height: 64px; background: #E6F7EF;"></div><div style="padding: 9px 11px;"><div style="font-size: 12px; font-weight: 600;">Tint</div><div style="font-size: 11px; color: #98A29C;" class="tnum">#E6F7EF</div></div></div>
+        <div style="border: 1px solid #E7EAE8; border-radius: 12px; overflow: hidden;"><div style="height: 64px; background: #5FD49A;"></div><div style="padding: 9px 11px;"><div style="font-size: 12px; font-weight: 600;">Soft</div><div style="font-size: 11px; color: #98A29C;" class="tnum">#5FD49A</div></div></div>
+        <div style="border: 1px solid #E7EAE8; border-radius: 12px; overflow: hidden;"><div style="height: 64px; background: #00B36B;"></div><div style="padding: 9px 11px;"><div style="font-size: 12px; font-weight: 600;">Primary</div><div style="font-size: 11px; color: #98A29C;" class="tnum">#00B36B</div></div></div>
+        <div style="border: 1px solid #E7EAE8; border-radius: 12px; overflow: hidden;"><div style="height: 64px; background: #009A5B;"></div><div style="padding: 9px 11px;"><div style="font-size: 12px; font-weight: 600;">Hover</div><div style="font-size: 11px; color: #98A29C;" class="tnum">#009A5B</div></div></div>
+        <div style="border: 1px solid #E7EAE8; border-radius: 12px; overflow: hidden;"><div style="height: 64px; background: #047245;"></div><div style="padding: 9px 11px;"><div style="font-size: 12px; font-weight: 600;">Deep</div><div style="font-size: 11px; color: #98A29C;" class="tnum">#047245</div></div></div>
+        <div style="border: 1px solid #E7EAE8; border-radius: 12px; overflow: hidden;"><div style="height: 64px; background: #7DEBB0;"></div><div style="padding: 9px 11px;"><div style="font-size: 12px; font-weight: 600;">Mint</div><div style="font-size: 11px; color: #98A29C;" class="tnum">#7DEBB0</div></div></div>
+      </div>
+
+      <div style="font-size: 13px; font-weight: 600; color: #5B6660; margin-bottom: 12px;">Encres sombres — surfaces « finance » (soldes, dashboards)</div>
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 28px;">
+        <div style="border: 1px solid #E7EAE8; border-radius: 12px; overflow: hidden;"><div style="height: 60px; background: #0B1512;"></div><div style="padding: 9px 11px;"><div style="font-size: 12px; font-weight: 600;">Ink 900</div><div style="font-size: 11px; color: #98A29C;" class="tnum">#0B1512</div></div></div>
+        <div style="border: 1px solid #E7EAE8; border-radius: 12px; overflow: hidden;"><div style="height: 60px; background: #13211B;"></div><div style="padding: 9px 11px;"><div style="font-size: 12px; font-weight: 600;">Ink 800</div><div style="font-size: 11px; color: #98A29C;" class="tnum">#13211B</div></div></div>
+        <div style="border: 1px solid #E7EAE8; border-radius: 12px; overflow: hidden;"><div style="height: 60px; background: #1A2D25;"></div><div style="padding: 9px 11px;"><div style="font-size: 12px; font-weight: 600;">Ink 700</div><div style="font-size: 11px; color: #98A29C;" class="tnum">#1A2D25</div></div></div>
+        <div style="border: 1px solid #E7EAE8; border-radius: 12px; overflow: hidden;"><div style="height: 60px; background: linear-gradient(135deg, #0E7C52, #0B1512);"></div><div style="padding: 9px 11px;"><div style="font-size: 12px; font-weight: 600;">Gradient solde</div><div style="font-size: 11px; color: #98A29C;">émeraude → ink</div></div></div>
+      </div>
+
+      <div style="font-size: 13px; font-weight: 600; color: #5B6660; margin-bottom: 12px;">Neutres & sémantiques financières</div>
+      <div style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px;">
+        <div style="border: 1px solid #E7EAE8; border-radius: 12px; overflow: hidden;"><div style="height: 56px; background: #5B6660;"></div><div style="padding: 9px 11px;"><div style="font-size: 12px; font-weight: 600;">Texte 2</div><div style="font-size: 11px; color: #98A29C;" class="tnum">#5B6660</div></div></div>
+        <div style="border: 1px solid #E7EAE8; border-radius: 12px; overflow: hidden;"><div style="height: 56px; background: #E7EAE8;"></div><div style="padding: 9px 11px;"><div style="font-size: 12px; font-weight: 600;">Bordure</div><div style="font-size: 11px; color: #98A29C;" class="tnum">#E7EAE8</div></div></div>
+        <div style="border: 1px solid #E7EAE8; border-radius: 12px; overflow: hidden;"><div style="height: 56px; background: #00B36B;"></div><div style="padding: 9px 11px;"><div style="font-size: 12px; font-weight: 600;">Entrée +</div><div style="font-size: 11px; color: #98A29C;" class="tnum">#00B36B</div></div></div>
+        <div style="border: 1px solid #E7EAE8; border-radius: 12px; overflow: hidden;"><div style="height: 56px; background: #E5484D;"></div><div style="padding: 9px 11px;"><div style="font-size: 12px; font-weight: 600;">Sortie −</div><div style="font-size: 11px; color: #98A29C;" class="tnum">#E5484D</div></div></div>
+        <div style="border: 1px solid #E7EAE8; border-radius: 12px; overflow: hidden;"><div style="height: 56px; background: #F5A623;"></div><div style="padding: 9px 11px;"><div style="font-size: 12px; font-weight: 600;">En attente</div><div style="font-size: 11px; color: #98A29C;" class="tnum">#F5A623</div></div></div>
+        <div style="border: 1px solid #E7EAE8; border-radius: 12px; overflow: hidden;"><div style="height: 56px; background: #3E63DD;"></div><div style="padding: 9px 11px;"><div style="font-size: 12px; font-weight: 600;">Info</div><div style="font-size: 11px; color: #98A29C;" class="tnum">#3E63DD</div></div></div>
+      </div>
+    </section>
+
+    <!-- ===== Typographie ===== -->
+    <section style="background: #fff; border: 1px solid #E7EAE8; border-radius: 18px; padding: 32px; box-shadow: 0 8px 28px rgba(11,21,18,0.06);">
+      <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #98A29C; margin-bottom: 4px;">02 — Fondations</div>
+      <h2 style="font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 8px;">Typographie & chiffres</h2>
+      <p style="font-size: 14px; color: #5B6660; margin: 0 0 24px;">Inter, avec <b>chiffres tabulaires</b> partout où un montant s'affiche — colonnes alignées, lecture financière nette.</p>
+      <div style="display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px; align-items: start;">
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <div style="display: flex; align-items: baseline; gap: 16px; border-bottom: 1px solid #F0F2F1; padding-bottom: 14px;"><div style="width: 110px; font-size: 12px; color: #98A29C; flex-shrink: 0;">Display · 34/800</div><div style="font-size: 34px; font-weight: 800; letter-spacing: -0.035em;">Marketplace</div></div>
+          <div style="display: flex; align-items: baseline; gap: 16px; border-bottom: 1px solid #F0F2F1; padding-bottom: 14px;"><div style="width: 110px; font-size: 12px; color: #98A29C; flex-shrink: 0;">Titre · 22/700</div><div style="font-size: 22px; font-weight: 700; letter-spacing: -0.02em;">Solde vendeur</div></div>
+          <div style="display: flex; align-items: baseline; gap: 16px; border-bottom: 1px solid #F0F2F1; padding-bottom: 14px;"><div style="width: 110px; font-size: 12px; color: #98A29C; flex-shrink: 0;">Corps · 15/400</div><div style="font-size: 15px;">Reversement après séquestre et commission.</div></div>
+          <div style="display: flex; align-items: baseline; gap: 16px;"><div style="width: 110px; font-size: 12px; color: #98A29C; flex-shrink: 0;">Légende · 13/500</div><div style="font-size: 13px; font-weight: 500; color: #98A29C;">Mis à jour il y a 2 min</div></div>
+        </div>
+        <div style="background: #0B1512; border-radius: 14px; padding: 24px;">
+          <div style="font-size: 12px; color: rgba(255,255,255,0.55); margin-bottom: 6px;">Chiffres tabulaires</div>
+          <div class="tnum" style="font-size: 38px; font-weight: 800; letter-spacing: -0.02em; color: #fff;">2 480 000<span style="font-size: 16px; font-weight: 600; color: #7DEBB0; margin-left: 6px;">FCFA</span></div>
+          <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 16px;">
+            <div style="display: flex; justify-content: space-between; font-size: 14px;"><span style="color: rgba(255,255,255,0.6);">Ventes brutes</span><span class="tnum" style="color: #fff; font-weight: 600;">2 650 000</span></div>
+            <div style="display: flex; justify-content: space-between; font-size: 14px;"><span style="color: rgba(255,255,255,0.6);">Commission (6,5%)</span><span class="tnum" style="color: #E5484D; font-weight: 600;">−170 000</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Boutons ===== -->
+    <section style="background: #fff; border: 1px solid #E7EAE8; border-radius: 18px; padding: 32px; box-shadow: 0 8px 28px rgba(11,21,18,0.06);">
+      <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #98A29C; margin-bottom: 4px;">03 — Composants</div>
+      <h2 style="font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 24px;">Boutons</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 20px;">
+        <button style="font-family: inherit; font-size: 15px; font-weight: 600; color: #fff; background: #00B36B; border: none; border-radius: 999px; padding: 13px 24px; cursor: pointer;" style-hover="background: #009A5B;">Payer · Mobile Money</button>
+        <button style="font-family: inherit; font-size: 15px; font-weight: 600; color: #fff; background: #0B1512; border: none; border-radius: 999px; padding: 13px 24px; cursor: pointer;" style-hover="background: #1A2D25;">Retirer mes fonds</button>
+        <button style="font-family: inherit; font-size: 15px; font-weight: 600; color: #0E1512; background: #fff; border: 1px solid #D6DAD8; border-radius: 999px; padding: 13px 24px; cursor: pointer;" style-hover="background: #F5F7F6;">Voir le détail</button>
+        <button style="font-family: inherit; font-size: 15px; font-weight: 600; color: #047245; background: #E6F7EF; border: none; border-radius: 999px; padding: 13px 24px; cursor: pointer;" style-hover="background: #C7EFDB;">Relancer</button>
+      </div>
+      <div style="background: #0B1512; border-radius: 14px; padding: 22px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
+        <button style="font-family: inherit; font-size: 15px; font-weight: 600; color: #0B1512; background: #7DEBB0; border: none; border-radius: 999px; padding: 13px 24px; cursor: pointer;" style-hover="background: #5FD49A;">Action sur fond sombre</button>
+        <button style="font-family: inherit; font-size: 15px; font-weight: 600; color: #fff; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); border-radius: 999px; padding: 13px 24px; cursor: pointer;" style-hover="background: rgba(255,255,255,0.18);">Secondaire</button>
+        <button style="font-family: inherit; font-size: 16px; font-weight: 600; color: #0B1512; background: #7DEBB0; border: none; border-radius: 14px; padding: 15px 28px; cursor: pointer; width: 260px;">CTA pleine largeur</button>
+      </div>
+    </section>
+
+    <!-- ===== Formulaires ===== -->
+    <section style="background: #fff; border: 1px solid #E7EAE8; border-radius: 18px; padding: 32px; box-shadow: 0 8px 28px rgba(11,21,18,0.06);">
+      <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #98A29C; margin-bottom: 4px;">04 — Composants</div>
+      <h2 style="font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 24px;">Formulaires</h2>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px;">
+        <div style="display: flex; flex-direction: column; gap: 18px;">
+          <div>
+            <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 7px;">Montant à encaisser</label>
+            <div style="position: relative;">
+              <input value="133 000" class="tnum" style="font-family: inherit; font-size: 18px; font-weight: 600; width: 100%; padding: 13px 60px 13px 14px; border: 1px solid #D6DAD8; border-radius: 12px; outline: none;" style-focus="border: 1px solid #00B36B; box-shadow: 0 0 0 3px rgba(0,179,107,0.14);">
+              <span style="position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-size: 14px; font-weight: 600; color: #98A29C;">FCFA</span>
+            </div>
+          </div>
+          <div>
+            <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 7px;">Numéro Mobile Money</label>
+            <input value="+225 07 00 00 00 00" class="tnum" style="font-family: inherit; font-size: 15px; width: 100%; padding: 13px 14px; border: 1px solid #D6DAD8; border-radius: 12px; outline: none;">
+          </div>
+          <div>
+            <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 7px;">Code OTP</label>
+            <div style="display: flex; gap: 10px;">
+              <div class="tnum" style="width: 52px; height: 56px; border: 1px solid #00B36B; border-radius: 12px; display: grid; place-items: center; font-size: 22px; font-weight: 700;">4</div>
+              <div class="tnum" style="width: 52px; height: 56px; border: 1px solid #D6DAD8; border-radius: 12px; display: grid; place-items: center; font-size: 22px; font-weight: 700;">8</div>
+              <div class="tnum" style="width: 52px; height: 56px; border: 1px solid #D6DAD8; border-radius: 12px; display: grid; place-items: center; font-size: 22px; font-weight: 700; color: #C7CCC9;">—</div>
+              <div class="tnum" style="width: 52px; height: 56px; border: 1px solid #D6DAD8; border-radius: 12px; display: grid; place-items: center; font-size: 22px; font-weight: 700; color: #C7CCC9;">—</div>
+            </div>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 22px;">
+          <div>
+            <div style="font-size: 13px; font-weight: 600; margin-bottom: 10px;">Opérateur (segmenté)</div>
+            <div style="display: inline-flex; background: #F0F2F1; border-radius: 12px; padding: 4px;">
+              <div style="font-size: 14px; font-weight: 600; color: #0E1512; background: #fff; border-radius: 9px; padding: 9px 16px; box-shadow: 0 1px 3px rgba(11,21,18,0.1);">Orange</div>
+              <div style="font-size: 14px; font-weight: 500; color: #98A29C; padding: 9px 16px;">MTN</div>
+              <div style="font-size: 14px; font-weight: 500; color: #98A29C; padding: 9px 16px;">Wave</div>
+            </div>
+          </div>
+          <div>
+            <div style="font-size: 13px; font-weight: 600; margin-bottom: 12px;">Options</div>
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              <label style="display: flex; align-items: center; gap: 10px; font-size: 15px; cursor: pointer;"><span style="width: 20px; height: 20px; border-radius: 6px; background: #00B36B; display: grid; place-items: center;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Reversement automatique hebdo</label>
+              <label style="display: flex; align-items: center; gap: 10px; font-size: 15px; cursor: pointer;"><span style="width: 38px; height: 22px; border-radius: 999px; background: #00B36B; position: relative;"><span style="position: absolute; top: 2px; right: 2px; width: 18px; height: 18px; border-radius: 50%; background: #fff;"></span></span>Notifications de paiement</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Composants fintech ===== -->
+    <section style="background: #fff; border: 1px solid #E7EAE8; border-radius: 18px; padding: 32px; box-shadow: 0 8px 28px rgba(11,21,18,0.06);">
+      <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #98A29C; margin-bottom: 4px;">05 — Composants</div>
+      <h2 style="font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 24px;">Cartes financières</h2>
+      <div style="display: grid; grid-template-columns: 320px 1fr; gap: 24px; align-items: start;">
+
+        <!-- Wallet / solde card (dark) -->
+        <div style="background: linear-gradient(150deg, #0E7C52 0%, #0B1512 92%); border-radius: 18px; padding: 22px; color: #fff;">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-size: 13px; color: rgba(255,255,255,0.7);">Solde disponible</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M16 12h.01"/><path d="M2 10h20"/></svg>
+          </div>
+          <div class="tnum" style="font-size: 34px; font-weight: 800; letter-spacing: -0.02em; margin: 8px 0 2px;">2 480 000</div>
+          <div style="display: flex; align-items: center; gap: 6px; font-size: 13px;"><span style="color: #7DEBB0; font-weight: 600;">FCFA</span><span style="color: rgba(255,255,255,0.55);">·</span><span style="color: #7DEBB0; font-weight: 600;">+18% ce mois</span></div>
+          <svg viewBox="0 0 280 60" preserveAspectRatio="none" style="width: 100%; height: 48px; margin: 16px 0;"><polyline points="0,46 35,40 70,44 105,30 140,34 175,18 210,24 245,8 280,14" fill="none" stroke="#7DEBB0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div style="display: flex; gap: 10px;">
+            <button style="flex: 1; font-family: inherit; font-size: 14px; font-weight: 600; color: #0B1512; background: #7DEBB0; border: none; border-radius: 999px; padding: 11px; cursor: pointer;">Retirer</button>
+            <button style="flex: 1; font-family: inherit; font-size: 14px; font-weight: 600; color: #fff; background: rgba(255,255,255,0.12); border: none; border-radius: 999px; padding: 11px; cursor: pointer;">Historique</button>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 20px;">
+          <!-- KPI row -->
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;">
+            <div style="border: 1px solid #E7EAE8; border-radius: 14px; padding: 16px;"><div style="font-size: 12px; color: #98A29C;">GMV (juin)</div><div class="tnum" style="font-size: 22px; font-weight: 700; margin-top: 2px;">8,2 M</div><div style="font-size: 12px; font-weight: 600; color: #00B36B; margin-top: 2px;">+12%</div></div>
+            <div style="border: 1px solid #E7EAE8; border-radius: 14px; padding: 16px;"><div style="font-size: 12px; color: #98A29C;">Commissions</div><div class="tnum" style="font-size: 22px; font-weight: 700; margin-top: 2px;">534 K</div><div style="font-size: 12px; font-weight: 600; color: #00B36B; margin-top: 2px;">+9%</div></div>
+            <div style="border: 1px solid #E7EAE8; border-radius: 14px; padding: 16px;"><div style="font-size: 12px; color: #98A29C;">En séquestre</div><div class="tnum" style="font-size: 22px; font-weight: 700; margin-top: 2px;">412 K</div><div style="font-size: 12px; font-weight: 600; color: #F5A623; margin-top: 2px;">7 commandes</div></div>
+          </div>
+          <!-- Transactions -->
+          <div style="border: 1px solid #E7EAE8; border-radius: 14px; overflow: hidden;">
+            <div style="font-size: 13px; font-weight: 600; padding: 13px 16px; border-bottom: 1px solid #E7EAE8; background: #FAFBFB;">Transactions récentes</div>
+            <div style="display: flex; align-items: center; gap: 12px; padding: 13px 16px; border-bottom: 1px solid #F0F2F1;">
+              <span style="width: 38px; height: 38px; border-radius: 50%; background: #E6F7EF; display: grid; place-items: center; flex-shrink: 0;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00B36B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></span>
+              <div style="flex: 1;"><div style="font-size: 14px; font-weight: 600;">Paiement reçu · CMD-2041</div><div style="font-size: 12px; color: #98A29C;">Restaurant Le Baoulé · Orange Money</div></div>
+              <div class="tnum" style="font-size: 15px; font-weight: 700; color: #00B36B;">+75 000</div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px; padding: 13px 16px; border-bottom: 1px solid #F0F2F1;">
+              <span style="width: 38px; height: 38px; border-radius: 50%; background: #FDEBEC; display: grid; place-items: center; flex-shrink: 0;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E5484D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></span>
+              <div style="flex: 1;"><div style="font-size: 14px; font-weight: 600;">Reversement Mobile Money</div><div style="font-size: 12px; color: #98A29C;">Wave · ****1208</div></div>
+              <div class="tnum" style="font-size: 15px; font-weight: 700; color: #E5484D;">−500 000</div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px; padding: 13px 16px;">
+              <span style="width: 38px; height: 38px; border-radius: 50%; background: #FEF3E2; display: grid; place-items: center; flex-shrink: 0;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F5A623" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+              <div style="flex: 1;"><div style="font-size: 14px; font-weight: 600;">En séquestre · CMD-2042</div><div style="font-size: 12px; color: #98A29C;">Libéré à la livraison</div></div>
+              <div class="tnum" style="font-size: 15px; font-weight: 700; color: #F5A623;">133 000</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile money methods + badges -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px;">
+        <div>
+          <div style="font-size: 13px; font-weight: 600; color: #5B6660; margin-bottom: 12px;">Moyens de paiement</div>
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <div style="display: flex; align-items: center; gap: 12px; border: 1.5px solid #00B36B; background: #E6F7EF; border-radius: 12px; padding: 12px 14px;"><span style="width: 36px; height: 36px; border-radius: 9px; background: #FF7900; color: #fff; display: grid; place-items: center; font-size: 12px; font-weight: 700;">OM</span><span style="flex: 1; font-size: 15px; font-weight: 600;">Orange Money</span><span style="width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid #00B36B; display: grid; place-items: center;"><span style="width: 10px; height: 10px; border-radius: 50%; background: #00B36B;"></span></span></div>
+            <div style="display: flex; align-items: center; gap: 12px; border: 1px solid #E7EAE8; background: #fff; border-radius: 12px; padding: 12px 14px;"><span style="width: 36px; height: 36px; border-radius: 9px; background: #FFCC00; color: #1A1A1A; display: grid; place-items: center; font-size: 11px; font-weight: 700;">MTN</span><span style="flex: 1; font-size: 15px; font-weight: 600;">MTN MoMo</span><span style="width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid #D6DAD8;"></span></div>
+            <div style="display: flex; align-items: center; gap: 12px; border: 1px solid #E7EAE8; background: #fff; border-radius: 12px; padding: 12px 14px;"><span style="width: 36px; height: 36px; border-radius: 9px; background: #1DC3F0; color: #fff; display: grid; place-items: center; font-size: 11px; font-weight: 700;">Wave</span><span style="flex: 1; font-size: 15px; font-weight: 600;">Wave</span><span style="width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid #D6DAD8;"></span></div>
+          </div>
+        </div>
+        <div>
+          <div style="font-size: 13px; font-weight: 600; color: #5B6660; margin-bottom: 12px;">Badges & statuts de paiement</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
+            <span style="display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; color: #00B36B; background: #E6F7EF; border-radius: 999px; padding: 6px 12px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>Payé</span>
+            <span style="display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; color: #F5A623; background: #FEF3E2; border-radius: 999px; padding: 6px 12px;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #F5A623;"></span>En séquestre</span>
+            <span style="display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; color: #3E63DD; background: #ECF0FE; border-radius: 999px; padding: 6px 12px;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #3E63DD;"></span>Reversé</span>
+            <span style="display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; color: #E5484D; background: #FDEBEC; border-radius: 999px; padding: 6px 12px;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #E5484D;"></span>Échec</span>
+          </div>
+          <div style="background: #F5F7F6; border: 1px solid #E7EAE8; border-radius: 12px; padding: 14px 16px; display: flex; gap: 12px; align-items: flex-start;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00B36B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 1px;"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+            <div style="font-size: 13px; color: #5B6660; line-height: 1.5;"><b style="color: #0E1512;">Séquestre Vivrio.</b> Les fonds sont retenus jusqu'à confirmation de livraison, puis reversés au vendeur (commission déduite).</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Iconographie ===== -->
+    <section style="background: #fff; border: 1px solid #E7EAE8; border-radius: 18px; padding: 32px; box-shadow: 0 8px 28px rgba(11,21,18,0.06);">
+      <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #98A29C; margin-bottom: 4px;">06 — Fondations</div>
+      <h2 style="font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 8px;">Iconographie</h2>
+      <p style="font-size: 14px; color: #5B6660; margin: 0 0 24px;">Lucide, trait 1.75px — orientée finance & marketplace.</p>
+      <div style="display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px;">{{ iconGrid }}</div>
+    </section>
+
+    <div style="text-align: center; font-size: 13px; color: #98A29C; padding-top: 8px;">Vivrio · Design System v2 — registre fintech (émeraude, surfaces sombres, chiffres tabulaires)</div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const icons = [
+      ['Portefeuille','rect:2,5,20,14,3|M16 12h.01|M2 10h20'],
+      ['Reçu','M12 19V5|m5 12 7-7 7 7'],
+      ['Envoyé','M12 5v14|m19 12-7 7-7-7'],
+      ['Carte','rect:2,5,20,14,2|M2 10h20'],
+      ['Mobile','rect:5,2,14,20,2|M12 18h.01'],
+      ['Séquestre','M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z|m9 12 2 2 4-4'],
+      ['Hausse','M16 7h6v6|m22 7-8.5 8.5-5-5L2 17'],
+      ['Commission','M19 5 5 19|circle:6.5,6.5,2.5|circle:17.5,17.5,2.5'],
+      ['Cloche','M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9|M10.3 21a1.94 1.94 0 0 0 3.4 0'],
+      ['Boutique','M2 7l2-4h16l2 4|M4 7v13a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V7|M2 7h20'],
+      ['Camion','M14 18V6a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h1|circle:7,18,2|M15 18H9|circle:17,18,2|M14 9h4l3 3v4a1 1 0 0 1-1 1h-1'],
+      ['Verrou','rect:3,11,18,11,2|M7 11V7a5 5 0 0 1 10 0v4'],
+      ['Graphe','M3 3v18h18|m19 9-5 5-4-4-3 3'],
+      ['Horloge','circle:12,12,9|M12 7v5l3 2'],
+      ['Étoile','m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z'],
+      ['Compte','circle:12,8,4|M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2'],
+    ];
+    const sw = (d) => {
+      const parts = d.split('|').map(seg => {
+        if (seg.startsWith('circle:')) { const [cx,cy,r]=seg.slice(7).split(','); return React.createElement('circle',{cx,cy,r,key:seg}); }
+        if (seg.startsWith('rect:')) { const [x,y,w,h,rx]=seg.slice(5).split(','); return React.createElement('rect',{x,y,width:w,height:h,rx,key:seg}); }
+        return React.createElement('path',{d:seg,key:seg});
+      });
+      return React.createElement('svg',{width:22,height:22,viewBox:'0 0 24 24',fill:'none',stroke:'#0E1512',strokeWidth:1.75,strokeLinecap:'round',strokeLinejoin:'round'},parts);
+    };
+    const iconGrid = icons.map(([name,d],i) =>
+      React.createElement('div',{key:i,style:{display:'flex',flexDirection:'column',alignItems:'center',gap:8,padding:'16px 6px',borderRadius:10}},
+        sw(d), React.createElement('span',{style:{fontSize:11,color:'#98A29C'}},name)));
+    return { iconGrid };
+  }
+}
+</script>
+</body>
+</html>

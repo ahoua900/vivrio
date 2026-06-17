@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  .vv-scroll::-webkit-scrollbar { width: 0; height: 0; }
+</style>
+</helmet>
+<div style="font-family: Inter, sans-serif; background: #ECECEE; min-height: 100vh; padding: 40px 24px 64px; display: flex; flex-direction: column; align-items: center;">
+
+  <!-- Toolbar -->
+  <div style="width: 100%; max-width: 1080px; margin-bottom: 8px;">
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <svg viewBox="0 0 48 48" width="30" height="30"><path d="M24 41 C24 27 15 21 8.5 19 C8.5 31 16 39 24 41 Z" fill="#2E9460"/><path d="M24 41 C24 23 33 15 41 13 C41 29 31 39 24 41 Z" fill="#1E7A4D"/><path d="M24 43 L24 29" stroke="#176039" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <div style="font-size: 20px; font-weight: 700; letter-spacing: -0.02em; color: #1A1A1A;">Vivrio — Prototype mobile</div>
+    </div>
+    <div style="font-size: 14px; color: #6B6B6B; margin: 6px 0 14px;">Cliquez pour naviguer dans l'app, ou sautez directement à un écran&nbsp;:</div>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+      <sc-for list="{{ jumpNav }}" as="j" hint-placeholder-count="11">
+        <button onClick="{{ j.go }}" style="font-family: inherit; font-size: 13px; font-weight: 500; color: #1A1A1A; background: #fff; border: 1px solid #DADADC; border-radius: 999px; padding: 7px 13px; cursor: pointer;">{{ j.label }}</button>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #9A9A9A; margin: 20px 0 12px;">Écran · {{ screenLabel }}</div>
+
+  <!-- Phone -->
+  <div style="width: 392px; height: 844px; background: #111; border-radius: 52px; padding: 11px; box-shadow: 0 24px 60px rgba(16,24,40,0.22);">
+    <div style="width: 100%; height: 100%; background: #fff; border-radius: 42px; overflow: hidden; display: flex; flex-direction: column; position: relative;">
+
+      <!-- Status bar -->
+      <div style="height: 46px; flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 28px; background: #fff; position: relative; z-index: 8;">
+        <span style="font-size: 14px; font-weight: 600; color: #1A1A1A;">9:41</span>
+        <div style="display: flex; align-items: center; gap: 6px;">
+          <svg width="17" height="12" viewBox="0 0 17 12" fill="#1A1A1A"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="4.5" y="4.5" width="3" height="7.5" rx="1"/><rect x="9" y="2" width="3" height="10" rx="1"/><rect x="13.5" y="0" width="3" height="12" rx="1"/></svg>
+          <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="#1A1A1A" stroke-width="1.4"><path d="M1 4.5 A11 11 0 0 1 15 4.5"/><path d="M3.5 7 A7 7 0 0 1 12.5 7"/><path d="M6 9.5 A3 3 0 0 1 10 9.5"/><circle cx="8" cy="11" r="0.6" fill="#1A1A1A"/></svg>
+          <svg width="26" height="13" viewBox="0 0 26 13" fill="none"><rect x="0.5" y="0.5" width="22" height="12" rx="3.5" stroke="#1A1A1A" opacity="0.4"/><rect x="2" y="2" width="17" height="9" rx="2" fill="#1A1A1A"/><rect x="24" y="4" width="2" height="5" rx="1" fill="#1A1A1A" opacity="0.4"/></svg>
+        </div>
+      </div>
+
+      <!-- Content -->
+      <div class="vv-scroll" style="flex: 1; overflow-y: auto; overflow-x: hidden; background: {{ pageBg }};">
+
+        <!-- ============ LOGIN / REGISTER ============ -->
+        <sc-if value="{{ isLogin }}" hint-placeholder-val="{{ true }}">
+          <div data-screen-label="Authentification" style="padding: 8px 24px 32px; min-height: 100%; display: flex; flex-direction: column;">
+            <div style="display: flex; flex-direction: column; align-items: center; margin: 32px 0 28px;">
+              <svg viewBox="0 0 48 48" width="56" height="56"><path d="M24 41 C24 27 15 21 8.5 19 C8.5 31 16 39 24 41 Z" fill="#2E9460"/><path d="M24 41 C24 23 33 15 41 13 C41 29 31 39 24 41 Z" fill="#1E7A4D"/><path d="M24 43 L24 29" stroke="#176039" stroke-width="2.6" stroke-linecap="round"/></svg>
+              <div style="font-size: 30px; font-weight: 700; letter-spacing: -0.03em; margin-top: 12px;">Vivrio</div>
+              <div style="font-size: 15px; color: #6B6B6B; margin-top: 4px; text-align: center;">Le marché des produits vivriers en gros</div>
+            </div>
+
+            <div style="display: flex; background: #F0F0F1; border-radius: 12px; padding: 4px; margin-bottom: 24px;">
+              <button onClick="{{ setLoginMode }}" style="flex: 1; font-family: inherit; font-size: 14px; font-weight: 600; color: {{ loginTabFg }}; background: {{ loginTabBg }}; border: none; border-radius: 9px; padding: 10px 0; cursor: pointer;">Connexion</button>
+              <button onClick="{{ setRegisterMode }}" style="flex: 1; font-family: inherit; font-size: 14px; font-weight: 600; color: {{ regTabFg }}; background: {{ regTabBg }}; border: none; border-radius: 9px; padding: 10px 0; cursor: pointer;">Inscription</button>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 16px;">
+              <sc-if value="{{ isRegister }}" hint-placeholder-val="{{ true }}">
+                <div>
+                  <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 7px;">Je suis</label>
+                  <div style="display: flex; gap: 10px;">
+                    <div style="flex: 1; border: 1.5px solid #1E7A4D; background: #E9F3EE; border-radius: 10px; padding: 12px; text-align: center; font-size: 14px; font-weight: 600; color: #1E7A4D;">Acheteur</div>
+                    <div style="flex: 1; border: 1px solid #DADADC; border-radius: 10px; padding: 12px; text-align: center; font-size: 14px; font-weight: 500; color: #6B6B6B;">Vendeur</div>
+                  </div>
+                </div>
+                <div>
+                  <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 7px;">Nom complet</label>
+                  <input placeholder="Mariam Koné" style="font-family: inherit; font-size: 15px; width: 100%; padding: 13px 14px; border: 1px solid #DADADC; border-radius: 10px; outline: none;">
+                </div>
+              </sc-if>
+              <div>
+                <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 7px;">Numéro de téléphone</label>
+                <input value="+225 07 00 00 00 00" style="font-family: inherit; font-size: 15px; width: 100%; padding: 13px 14px; border: 1px solid #DADADC; border-radius: 10px; outline: none;">
+              </div>
+              <div>
+                <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 7px;">Mot de passe</label>
+                <input type="password" value="........" style="font-family: inherit; font-size: 15px; width: 100%; padding: 13px 14px; border: 1px solid #DADADC; border-radius: 10px; outline: none;">
+              </div>
+              <sc-if value="{{ isLoginMode }}" hint-placeholder-val="{{ true }}">
+                <div style="text-align: right; font-size: 13px; font-weight: 600; color: #1E7A4D;">Mot de passe oublié ?</div>
+              </sc-if>
+              <button onClick="{{ goHome }}" style="font-family: inherit; font-size: 16px; font-weight: 600; color: #fff; background: #1E7A4D; border: none; border-radius: 12px; padding: 15px; cursor: pointer; margin-top: 4px;">{{ authCta }}</button>
+              <div style="display: flex; align-items: center; gap: 12px; margin: 4px 0;"><div style="flex: 1; height: 1px; background: #E8E8EA;"></div><span style="font-size: 12px; color: #9A9A9A;">ou</span><div style="flex: 1; height: 1px; background: #E8E8EA;"></div></div>
+              <button onClick="{{ goHome }}" style="font-family: inherit; font-size: 15px; font-weight: 600; color: #1A1A1A; background: #fff; border: 1px solid #DADADC; border-radius: 12px; padding: 14px; cursor: pointer;">Continuer en visiteur</button>
+            </div>
+            <div style="flex: 1;"></div>
+            <p style="font-size: 12px; color: #9A9A9A; text-align: center; margin: 24px 0 0; line-height: 1.5;">En continuant, vous acceptez les conditions d'utilisation et la politique de confidentialité de Vivrio.</p>
+          </div>
+        </sc-if>
+
+        <!-- ============ ACCUEIL ============ -->
+        <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+          <div data-screen-label="Accueil">
+            <div style="padding: 8px 20px 16px;">
+              <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                <div>
+                  <div style="font-size: 13px; color: #6B6B6B;">Livraison à</div>
+                  <div style="display: flex; align-items: center; gap: 4px; font-size: 16px; font-weight: 700;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1E7A4D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.4-8 12-8 12s-8-7.6-8-12a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Abidjan, Cocody<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div>
+                </div>
+                <button onClick="{{ goMessages }}" style="position: relative; width: 42px; height: 42px; border-radius: 50%; border: 1px solid #E8E8EA; background: #fff; display: grid; place-items: center; cursor: pointer;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span style="position: absolute; top: 7px; right: 8px; width: 8px; height: 8px; background: #C24A1E; border-radius: 50%; border: 1.5px solid #fff;"></span></button>
+              </div>
+              <button onClick="{{ goSearch }}" style="width: 100%; display: flex; align-items: center; gap: 10px; background: #F2F2F3; border: 1px solid #E8E8EA; border-radius: 999px; padding: 13px 16px; margin-top: 16px; cursor: pointer; text-align: left;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#8A8A8A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span style="font-size: 15px; color: #8A8A8A; font-family: inherit;">Rechercher un produit, un vendeur…</span></button>
+            </div>
+
+            <!-- Catégories -->
+            <div class="vv-scroll" style="display: flex; gap: 10px; overflow-x: auto; padding: 4px 20px 16px;">
+              <sc-for list="{{ categories }}" as="c" hint-placeholder-count="6">
+                <button onClick="{{ goSearch }}" style="flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; background: none; border: none; cursor: pointer; font-family: inherit; width: 64px;">
+                  <span style="width: 58px; height: 58px; border-radius: 16px; background: #E9F3EE; display: grid; place-items: center;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1E7A4D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/></svg></span>
+                  <span style="font-size: 11px; font-weight: 500; color: #1A1A1A; text-align: center; line-height: 1.2;">{{ c.name }}</span>
+                </button>
+              </sc-for>
+            </div>
+
+            <!-- Bannière promo -->
+            <div style="margin: 4px 20px 20px; background: #FBF3E9; border-radius: 16px; padding: 18px 20px; display: flex; align-items: center; gap: 14px;">
+              <div style="flex: 1;">
+                <div style="font-size: 12px; font-weight: 700; color: #C24A1E; letter-spacing: 0.04em;">ACHAT EN GROS</div>
+                <div style="font-size: 17px; font-weight: 700; margin: 3px 0; line-height: 1.25;">Jusqu'à -20% dès 20 sacs</div>
+                <div style="font-size: 13px; color: #6B6B6B;">Prix dégressifs chez les coopératives vérifiées</div>
+              </div>
+              <div style="width: 64px; height: 64px; border-radius: 14px; background: #fff; display: grid; place-items: center; flex-shrink: 0;"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#C24A1E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.59 2.59A2 2 0 0 0 11.17 2H4a2 2 0 0 0-2 2v7.17a2 2 0 0 0 .59 1.42l9 9a2 2 0 0 0 2.83 0l7.17-7.17a2 2 0 0 0 0-2.83z"/><circle cx="7.5" cy="7.5" r="1"/></svg></div>
+            </div>
+
+            <!-- Produits en vedette -->
+            <div style="display: flex; justify-content: space-between; align-items: baseline; padding: 0 20px 12px;">
+              <div style="font-size: 18px; font-weight: 700;">En vedette</div>
+              <button onClick="{{ goSearch }}" style="font-family: inherit; font-size: 13px; font-weight: 600; color: #1E7A4D; background: none; border: none; cursor: pointer;">Tout voir</button>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 20px 24px;">
+              <sc-for list="{{ products }}" as="p" hint-placeholder-count="6">
+                <div onClick="{{ goProduct }}" style="border: 1px solid #E8E8EA; border-radius: 14px; overflow: hidden; background: #fff; cursor: pointer;">
+                  <div style="position: relative; aspect-ratio: 1; background: #EFEFF0; display: grid; place-items: center;">
+                    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#C8C8CB" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>
+                    <sc-if value="{{ p.hasBadge }}" hint-placeholder-val="{{ true }}">
+                      <span style="position: absolute; top: 9px; left: 9px; font-size: 11px; font-weight: 600; color: {{ p.badgeFg }}; background: {{ p.badgeBg }}; border-radius: 6px; padding: 3px 7px;">{{ p.badge }}</span>
+                    </sc-if>
+                    <span style="position: absolute; top: 9px; right: 9px; width: 28px; height: 28px; background: rgba(255,255,255,0.92); border-radius: 50%; display: grid; place-items: center;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8A8A8A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span>
+                  </div>
+                  <div style="padding: 10px 12px 12px;">
+                    <div style="font-size: 14px; font-weight: 600; line-height: 1.25;">{{ p.name }}</div>
+                    <div style="display: flex; align-items: center; gap: 3px; font-size: 11px; color: #8A8A8A; margin: 3px 0 7px;">{{ p.vendor }}<sc-if value="{{ p.verified }}" hint-placeholder-val="{{ true }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#1E7A4D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></sc-if></div>
+                    <div style="display: flex; align-items: baseline; gap: 4px;"><span style="font-size: 16px; font-weight: 700;">{{ p.price }}</span><span style="font-size: 11px; color: #8A8A8A;">F/{{ p.unitShort }}</span></div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- ============ RECHERCHE / LISTE ============ -->
+        <sc-if value="{{ isSearch }}" hint-placeholder-val="{{ true }}">
+          <div data-screen-label="Liste produits">
+            <div style="position: sticky; top: 0; background: #fff; z-index: 6; padding: 8px 16px 12px; border-bottom: 1px solid #F0F0F1;">
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <div style="flex: 1; display: flex; align-items: center; gap: 9px; background: #F2F2F3; border: 1px solid #E8E8EA; border-radius: 999px; padding: 11px 14px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A8A8A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input value="igname" style="border: none; background: none; outline: none; font-family: inherit; font-size: 15px; width: 100%;"></div>
+                <button onClick="{{ openFilters }}" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid #DADADC; background: #fff; display: grid; place-items: center; cursor: pointer; position: relative;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg><span style="position: absolute; top: 8px; right: 9px; width: 7px; height: 7px; background: #1E7A4D; border-radius: 50%;"></span></button>
+              </div>
+              <div class="vv-scroll" style="display: flex; gap: 8px; overflow-x: auto; margin-top: 12px;">
+                <span style="flex-shrink: 0; font-size: 13px; font-weight: 600; color: #fff; background: #1A1A1A; border-radius: 999px; padding: 7px 14px;">Tous</span>
+                <span style="flex-shrink: 0; font-size: 13px; font-weight: 500; color: #1A1A1A; background: #fff; border: 1px solid #DADADC; border-radius: 999px; padding: 7px 14px;">Tubercules</span>
+                <span style="flex-shrink: 0; font-size: 13px; font-weight: 500; color: #1A1A1A; background: #fff; border: 1px solid #DADADC; border-radius: 999px; padding: 7px 14px;">Vérifiés</span>
+                <span style="flex-shrink: 0; font-size: 13px; font-weight: 500; color: #1A1A1A; background: #fff; border: 1px solid #DADADC; border-radius: 999px; padding: 7px 14px;">Disponible</span>
+              </div>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 20px 8px;">
+              <span style="font-size: 14px; color: #6B6B6B;"><b style="color: #1A1A1A;">38</b> résultats</span>
+              <button style="font-family: inherit; display: flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 600; color: #1A1A1A; background: none; border: none; cursor: pointer;">Pertinence<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 16 4 4 4-4"/><path d="M7 20V4"/><path d="M11 4h10"/><path d="M11 8h7"/><path d="M11 12h4"/></svg></button>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 4px 20px 24px;">
+              <sc-for list="{{ products }}" as="p" hint-placeholder-count="6">
+                <div onClick="{{ goProduct }}" style="border: 1px solid #E8E8EA; border-radius: 14px; overflow: hidden; background: #fff; cursor: pointer;">
+                  <div style="position: relative; aspect-ratio: 1; background: #EFEFF0; display: grid; place-items: center;">
+                    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#C8C8CB" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>
+                    <sc-if value="{{ p.hasBadge }}" hint-placeholder-val="{{ true }}"><span style="position: absolute; top: 9px; left: 9px; font-size: 11px; font-weight: 600; color: {{ p.badgeFg }}; background: {{ p.badgeBg }}; border-radius: 6px; padding: 3px 7px;">{{ p.badge }}</span></sc-if>
+                  </div>
+                  <div style="padding: 10px 12px 12px;">
+                    <div style="font-size: 14px; font-weight: 600; line-height: 1.25;">{{ p.name }}</div>
+                    <div style="display: flex; align-items: center; gap: 3px; font-size: 11px; color: #8A8A8A; margin: 3px 0 7px;">{{ p.vendor }}<sc-if value="{{ p.verified }}" hint-placeholder-val="{{ true }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#1E7A4D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></sc-if></div>
+                    <div style="display: flex; align-items: baseline; gap: 4px;"><span style="font-size: 16px; font-weight: 700;">{{ p.price }}</span><span style="font-size: 11px; color: #8A8A8A;">F/{{ p.unitShort }}</span></div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- ============ FICHE PRODUIT ============ -->
+        <sc-if value="{{ isProduct }}" hint-placeholder-val="{{ true }}">
+          <div data-screen-label="Fiche produit" style="padding-bottom: 96px;">
+            <div style="position: relative; aspect-ratio: 1; background: #EFEFF0; display: grid; place-items: center;">
+              <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#C8C8CB" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>
+              <button onClick="{{ goBack }}" style="position: absolute; top: 14px; left: 14px; width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.95); border: none; display: grid; place-items: center; cursor: pointer;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+              <button style="position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.95); border: none; display: grid; place-items: center; cursor: pointer;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button>
+              <div style="position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #1E7A4D;"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #fff;"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #fff;"></span></div>
+            </div>
+            <div style="padding: 18px 20px;">
+              <div style="display: flex; gap: 8px; margin-bottom: 10px;">
+                <span style="font-size: 12px; font-weight: 600; color: #C24A1E; background: #FBF3E9; border-radius: 6px; padding: 4px 9px;">-15% en gros</span>
+                <span style="font-size: 12px; font-weight: 600; color: #1E7A4D; background: #E9F3EE; border-radius: 6px; padding: 4px 9px;">En stock</span>
+              </div>
+              <h1 style="font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 4px;">Igname Kponan</h1>
+              <div style="font-size: 14px; color: #6B6B6B;">Tubercule · vendu au sac de 25 kg</div>
+              <div style="display: flex; align-items: baseline; gap: 8px; margin: 16px 0 6px;"><span style="font-size: 30px; font-weight: 700;">8 500</span><span style="font-size: 15px; color: #6B6B6B;">FCFA / sac</span></div>
+
+              <!-- Tiers -->
+              <div style="font-size: 13px; font-weight: 600; color: #1A1A1A; margin: 18px 0 10px;">Prix dégressif par quantité</div>
+              <div style="border: 1px solid #E8E8EA; border-radius: 12px; overflow: hidden;">
+                <sc-for list="{{ priceTiers }}" as="t" hint-placeholder-count="3">
+                  <div style="display: flex; justify-content: space-between; padding: 12px 16px; font-size: 14px; border-bottom: 1px solid #F0F0F1; background: {{ t.bg }};"><span style="color: {{ t.fg }}; font-weight: {{ t.fw }};">{{ t.range }}</span><span style="font-weight: 700; color: {{ t.fg }};">{{ t.price }}</span></div>
+                </sc-for>
+              </div>
+
+              <!-- Vendor -->
+              <div onClick="{{ goMessages }}" style="display: flex; align-items: center; gap: 12px; border: 1px solid #E8E8EA; border-radius: 12px; padding: 14px; margin-top: 18px; cursor: pointer;">
+                <div style="width: 44px; height: 44px; border-radius: 50%; background: #E9F3EE; color: #1E7A4D; display: grid; place-items: center; font-weight: 700;">CB</div>
+                <div style="flex: 1;">
+                  <div style="display: flex; align-items: center; gap: 5px; font-size: 15px; font-weight: 600;">Coopérative de Bouaké<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1E7A4D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></div>
+                  <div style="display: flex; align-items: center; gap: 4px; margin-top: 2px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="#1E7A4D"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><span style="font-size: 13px; font-weight: 600;">4,8</span><span style="font-size: 13px; color: #8A8A8A;">· Bouaké · 126 ventes</span></div>
+                </div>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8A8A8A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+              </div>
+
+              <div style="font-size: 13px; font-weight: 600; margin: 22px 0 8px;">Description</div>
+              <p style="font-size: 14px; line-height: 1.6; color: #565656; margin: 0;">Igname Kponan de qualité supérieure, récoltée à Bouaké. Idéale pour la revente et la restauration. Conditionnée en sacs de 25 kg, triée et calibrée. Disponible immédiatement ou en précommande selon la récolte.</p>
+            </div>
+            <!-- sticky CTA -->
+            <div style="position: sticky; bottom: 0; background: #fff; border-top: 1px solid #E8E8EA; padding: 12px 20px; display: flex; align-items: center; gap: 12px;">
+              <div style="display: flex; align-items: center; border: 1px solid #DADADC; border-radius: 10px;">
+                <button onClick="{{ decQty }}" style="font-family: inherit; width: 40px; height: 44px; border: none; background: #fff; cursor: pointer; display: grid; place-items: center;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+                <div style="width: 36px; text-align: center; font-size: 16px; font-weight: 700;">{{ qty }}</div>
+                <button onClick="{{ incQty }}" style="font-family: inherit; width: 40px; height: 44px; border: none; background: #fff; cursor: pointer; display: grid; place-items: center;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+              </div>
+              <button onClick="{{ goCart }}" style="flex: 1; font-family: inherit; font-size: 16px; font-weight: 600; color: #fff; background: #1E7A4D; border: none; border-radius: 12px; padding: 14px; cursor: pointer;">Ajouter · {{ qtyTotal }} F</button>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- ============ PANIER ============ -->
+        <sc-if value="{{ isCart }}" hint-placeholder-val="{{ true }}">
+          <div data-screen-label="Panier" style="padding-bottom: 8px;">
+            <div style="position: sticky; top: 0; background: #fff; z-index: 6; display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-bottom: 1px solid #F0F0F1;">
+              <button onClick="{{ goHome }}" style="width: 40px; height: 40px; border-radius: 50%; border: none; background: #F2F2F3; display: grid; place-items: center; cursor: pointer;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+              <div style="font-size: 18px; font-weight: 700;">Panier</div>
+              <span style="font-size: 13px; color: #8A8A8A;">· 3 articles</span>
+            </div>
+            <div style="padding: 8px 16px 0;">
+              <sc-for list="{{ cartGroups }}" as="g" hint-placeholder-count="2">
+                <div style="border: 1px solid #E8E8EA; border-radius: 14px; margin-bottom: 14px; overflow: hidden;">
+                  <div style="display: flex; align-items: center; gap: 8px; padding: 13px 16px; background: #FAFAFB; border-bottom: 1px solid #F0F0F1;">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l2-4h16l2 4"/><path d="M4 7v13a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V7"/><path d="M2 7h20"/></svg>
+                    <span style="font-size: 14px; font-weight: 700;">{{ g.vendor }}</span>
+                    <sc-if value="{{ g.verified }}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1E7A4D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></sc-if>
+                  </div>
+                  <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="2">
+                    <div style="display: flex; gap: 12px; padding: 14px 16px; border-bottom: 1px solid #F4F4F5;">
+                      <div style="width: 60px; height: 60px; border-radius: 10px; background: #EFEFF0; display: grid; place-items: center; flex-shrink: 0;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C8C8CB" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></div>
+                      <div style="flex: 1;">
+                        <div style="font-size: 14px; font-weight: 600;">{{ it.name }}</div>
+                        <div style="font-size: 12px; color: #8A8A8A; margin-top: 2px;">{{ it.unit }}</div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 8px;">
+                          <div style="display: flex; align-items: center; border: 1px solid #E8E8EA; border-radius: 8px;">
+                            <span style="width: 30px; height: 30px; display: grid; place-items: center;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg></span>
+                            <span style="width: 28px; text-align: center; font-size: 14px; font-weight: 600;">{{ it.qty }}</span>
+                            <span style="width: 30px; height: 30px; display: grid; place-items: center;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+                          </div>
+                          <div style="font-size: 15px; font-weight: 700;">{{ it.price }} F</div>
+                        </div>
+                      </div>
+                    </div>
+                  </sc-for>
+                  <div style="display: flex; justify-content: space-between; padding: 12px 16px; font-size: 13px;"><span style="color: #6B6B6B;">Sous-total {{ g.vendor }}</span><span style="font-weight: 700;">{{ g.subtotal }} F</span></div>
+                </div>
+              </sc-for>
+            </div>
+            <div style="padding: 4px 16px 16px;">
+              <div style="background: #F7F7F8; border-radius: 14px; padding: 16px;">
+                <div style="display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 8px;"><span style="color: #6B6B6B;">Sous-total</span><span style="font-weight: 600;">129 000 F</span></div>
+                <div style="display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 8px;"><span style="color: #6B6B6B;">Livraison (2 vendeurs)</span><span style="font-weight: 600;">4 000 F</span></div>
+                <div style="height: 1px; background: #E8E8EA; margin: 12px 0;"></div>
+                <div style="display: flex; justify-content: space-between; font-size: 17px; font-weight: 700;"><span>Total</span><span>133 000 F</span></div>
+              </div>
+              <button onClick="{{ goCheckout }}" style="width: 100%; font-family: inherit; font-size: 16px; font-weight: 600; color: #fff; background: #1E7A4D; border: none; border-radius: 12px; padding: 15px; cursor: pointer; margin-top: 14px;">Passer la commande</button>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- ============ TUNNEL DE COMMANDE ============ -->
+        <sc-if value="{{ isCheckout }}" hint-placeholder-val="{{ true }}">
+          <div data-screen-label="Tunnel de commande" style="padding-bottom: 96px;">
+            <div style="position: sticky; top: 0; background: #fff; z-index: 6; display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-bottom: 1px solid #F0F0F1;">
+              <button onClick="{{ goCart }}" style="width: 40px; height: 40px; border-radius: 50%; border: none; background: #F2F2F3; display: grid; place-items: center; cursor: pointer;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+              <div style="font-size: 18px; font-weight: 700;">Commande</div>
+            </div>
+            <div style="padding: 18px 20px;">
+              <!-- Livraison -->
+              <div style="font-size: 13px; font-weight: 700; color: #1A1A1A; margin-bottom: 10px;">Mode de réception</div>
+              <div style="display: flex; gap: 10px; margin-bottom: 22px;">
+                <button onClick="{{ setDeliveryMode }}" style="flex: 1; font-family: inherit; text-align: left; border: 1.5px solid {{ delBorder }}; background: {{ delBg }}; border-radius: 12px; padding: 14px; cursor: pointer;">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{ delIcon }}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h1"/><circle cx="7" cy="18" r="2"/><path d="M15 18H9"/><circle cx="17" cy="18" r="2"/><path d="M14 9h4l3 3v4a1 1 0 0 1-1 1h-1"/></svg>
+                  <div style="font-size: 14px; font-weight: 600; margin-top: 8px;">Livraison</div>
+                  <div style="font-size: 12px; color: #8A8A8A;">Sous 48h · 4 000 F</div>
+                </button>
+                <button onClick="{{ setPickupMode }}" style="flex: 1; font-family: inherit; text-align: left; border: 1.5px solid {{ pickBorder }}; background: {{ pickBg }}; border-radius: 12px; padding: 14px; cursor: pointer;">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{ pickIcon }}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l2-4h16l2 4"/><path d="M4 7v13a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V7"/><path d="M2 7h20"/></svg>
+                  <div style="font-size: 14px; font-weight: 600; margin-top: 8px;">Retrait</div>
+                  <div style="font-size: 12px; color: #8A8A8A;">Chez le vendeur · gratuit</div>
+                </button>
+              </div>
+
+              <!-- Adresse -->
+              <div style="font-size: 13px; font-weight: 700; margin-bottom: 10px;">Adresse de livraison</div>
+              <div style="border: 1px solid #E8E8EA; border-radius: 12px; padding: 14px; display: flex; gap: 12px; align-items: flex-start; margin-bottom: 22px;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E7A4D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-top: 2px;"><path d="M20 10c0 4.4-8 12-8 12s-8-7.6-8-12a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+                <div style="flex: 1;"><div style="font-size: 14px; font-weight: 600;">Mariam Koné</div><div style="font-size: 13px; color: #6B6B6B; margin-top: 2px;">Cocody, Riviera 3 · Abidjan<br>+225 07 00 00 00 00</div></div>
+                <span style="font-size: 13px; font-weight: 600; color: #1E7A4D;">Modifier</span>
+              </div>
+
+              <!-- Paiement -->
+              <div style="font-size: 13px; font-weight: 700; margin-bottom: 10px;">Paiement</div>
+              <div style="display: flex; flex-direction: column; gap: 10px;">
+                <sc-for list="{{ operators }}" as="o" hint-placeholder-count="4">
+                  <button onClick="{{ o.select }}" style="font-family: inherit; display: flex; align-items: center; gap: 12px; border: 1.5px solid {{ o.border }}; background: {{ o.bg }}; border-radius: 12px; padding: 13px 14px; cursor: pointer;">
+                    <span style="width: 38px; height: 38px; border-radius: 9px; background: {{ o.chipBg }}; color: {{ o.chipFg }}; display: grid; place-items: center; font-size: 12px; font-weight: 700; flex-shrink: 0;">{{ o.short }}</span>
+                    <span style="flex: 1; text-align: left; font-size: 15px; font-weight: 600;">{{ o.name }}</span>
+                    <span style="width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid {{ o.radio }}; display: grid; place-items: center;"><span style="width: 10px; height: 10px; border-radius: 50%; background: {{ o.dot }};"></span></span>
+                  </button>
+                </sc-for>
+                <button style="font-family: inherit; display: flex; align-items: center; gap: 12px; border: 1px solid #E8E8EA; background: #fff; border-radius: 12px; padding: 13px 14px; cursor: pointer;">
+                  <span style="width: 38px; height: 38px; border-radius: 9px; background: #F0F0F1; display: grid; place-items: center; flex-shrink: 0;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#6B6B6B" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span>
+                  <span style="flex: 1; text-align: left; font-size: 15px; font-weight: 600;">Carte bancaire</span>
+                  <span style="width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid #DADADC;"></span>
+                </button>
+                <button style="font-family: inherit; display: flex; align-items: center; gap: 12px; border: 1px solid #E8E8EA; background: #fff; border-radius: 12px; padding: 13px 14px; cursor: pointer;">
+                  <span style="width: 38px; height: 38px; border-radius: 9px; background: #F0F0F1; display: grid; place-items: center; flex-shrink: 0;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#6B6B6B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/></svg></span>
+                  <span style="flex: 1; text-align: left; font-size: 15px; font-weight: 600;">À la livraison <span style="font-weight: 400; color: #8A8A8A;">(espèces)</span></span>
+                  <span style="width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid #DADADC;"></span>
+                </button>
+              </div>
+
+              <!-- Récap -->
+              <div style="background: #F7F7F8; border-radius: 14px; padding: 16px; margin-top: 22px;">
+                <div style="display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 8px;"><span style="color: #6B6B6B;">Sous-total</span><span style="font-weight: 600;">129 000 F</span></div>
+                <div style="display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 8px;"><span style="color: #6B6B6B;">Livraison</span><span style="font-weight: 600;">{{ deliveryFee }}</span></div>
+                <div style="height: 1px; background: #E8E8EA; margin: 12px 0;"></div>
+                <div style="display: flex; justify-content: space-between; font-size: 17px; font-weight: 700;"><span>Total</span><span>{{ checkoutTotal }}</span></div>
+              </div>
+            </div>
+            <div style="position: sticky; bottom: 0; background: #fff; border-top: 1px solid #E8E8EA; padding: 12px 20px;">
+              <button onClick="{{ placeOrder }}" style="width: 100%; font-family: inherit; font-size: 16px; font-weight: 600; color: #fff; background: #1E7A4D; border: none; border-radius: 12px; padding: 15px; cursor: pointer;">Payer {{ checkoutTotal }}</button>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- ============ CONFIRMATION ============ -->
+        <sc-if value="{{ isConfirm }}" hint-placeholder-val="{{ true }}">
+          <div data-screen-label="Confirmation" style="min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 32px 28px;">
+            <div style="width: 88px; height: 88px; border-radius: 50%; background: #E9F3EE; display: grid; place-items: center; margin-bottom: 24px;"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#1E7A4D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+            <h1 style="font-size: 24px; font-weight: 700; margin: 0 0 8px;">Commande confirmée</h1>
+            <p style="font-size: 15px; color: #6B6B6B; line-height: 1.55; margin: 0 0 6px;">Votre paiement Mobile Money a été validé. Les vendeurs ont été notifiés et préparent votre commande.</p>
+            <div style="font-size: 14px; font-weight: 600; color: #1A1A1A; margin-bottom: 28px;">N° CMD-2042 · 133 000 F</div>
+            <div style="width: 100%; border: 1px solid #E8E8EA; border-radius: 14px; padding: 16px; text-align: left; margin-bottom: 24px;">
+              <div style="display: flex; align-items: center; gap: 10px; font-size: 14px; margin-bottom: 14px;"><span style="width: 28px; height: 28px; border-radius: 50%; background: #1E7A4D; display: grid; place-items: center;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span style="font-weight: 600;">Paiement validé</span></div>
+              <div style="display: flex; align-items: center; gap: 10px; font-size: 14px; margin-bottom: 14px;"><span style="width: 28px; height: 28px; border-radius: 50%; border: 2px solid #1E7A4D; display: grid; place-items: center; color: #1E7A4D; font-size: 12px; font-weight: 700;">2</span><span style="font-weight: 600;">En préparation</span></div>
+              <div style="display: flex; align-items: center; gap: 10px; font-size: 14px; color: #9A9A9A;"><span style="width: 28px; height: 28px; border-radius: 50%; border: 2px solid #E8E8EA; display: grid; place-items: center; font-size: 12px; font-weight: 700;">3</span><span>Expédition sous 48h</span></div>
+            </div>
+            <button onClick="{{ goBuyer }}" style="width: 100%; font-family: inherit; font-size: 16px; font-weight: 600; color: #fff; background: #1E7A4D; border: none; border-radius: 12px; padding: 15px; cursor: pointer; margin-bottom: 10px;">Suivre ma commande</button>
+            <button onClick="{{ goHome }}" style="width: 100%; font-family: inherit; font-size: 15px; font-weight: 600; color: #1A1A1A; background: #fff; border: 1px solid #DADADC; border-radius: 12px; padding: 14px; cursor: pointer;">Retour à l'accueil</button>
+          </div>
+        </sc-if>
+
+        <!-- ============ ESPACE ACHETEUR ============ -->
+        <sc-if value="{{ isBuyer }}" hint-placeholder-val="{{ true }}">
+          <div data-screen-label="Espace acheteur">
+            <div style="padding: 16px 20px 8px; display: flex; align-items: center; gap: 14px;">
+              <div style="width: 54px; height: 54px; border-radius: 50%; background: #E9F3EE; color: #1E7A4D; display: grid; place-items: center; font-size: 19px; font-weight: 700;">MK</div>
+              <div style="flex: 1;"><div style="font-size: 19px; font-weight: 700;">Mariam Koné</div><div style="font-size: 13px; color: #8A8A8A;">Revendeuse · Abidjan</div></div>
+              <button onClick="{{ goVendor }}" style="font-family: inherit; font-size: 12px; font-weight: 600; color: #1E7A4D; background: #E9F3EE; border: none; border-radius: 999px; padding: 8px 12px; cursor: pointer;">Espace vendeur</button>
+            </div>
+            <div style="display: flex; gap: 10px; padding: 12px 20px 4px;">
+              <div style="flex: 1; border: 1px solid #E8E8EA; border-radius: 12px; padding: 14px;"><div style="font-size: 22px; font-weight: 700;">12</div><div style="font-size: 12px; color: #8A8A8A;">Commandes</div></div>
+              <div style="flex: 1; border: 1px solid #E8E8EA; border-radius: 12px; padding: 14px;"><div style="font-size: 22px; font-weight: 700;">3</div><div style="font-size: 12px; color: #8A8A8A;">En cours</div></div>
+              <div style="flex: 1; border: 1px solid #E8E8EA; border-radius: 12px; padding: 14px;"><div style="font-size: 22px; font-weight: 700;">8</div><div style="font-size: 12px; color: #8A8A8A;">Vendeurs</div></div>
+            </div>
+            <div style="font-size: 16px; font-weight: 700; padding: 18px 20px 10px;">Mes commandes</div>
+            <div style="padding: 0 16px 16px;">
+              <sc-for list="{{ buyerOrders }}" as="o" hint-placeholder-count="3">
+                <div onClick="{{ goBuyerOrder }}" style="border: 1px solid #E8E8EA; border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; cursor: pointer;">
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                    <span style="font-size: 13px; font-weight: 700;">{{ o.id }}</span>
+                    <span style="display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; color: {{ o.fg }}; background: {{ o.bg }}; border-radius: 999px; padding: 4px 10px;"><span style="width: 6px; height: 6px; border-radius: 50%; background: {{ o.fg }};"></span>{{ o.status }}</span>
+                  </div>
+                  <div style="font-size: 14px; font-weight: 600;">{{ o.items }}</div>
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 8px;">
+                    <span style="font-size: 12px; color: #8A8A8A;">{{ o.vendor }} · {{ o.date }}</span>
+                    <span style="font-size: 15px; font-weight: 700;">{{ o.total }} F</span>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- ============ ESPACE VENDEUR ============ -->
+        <sc-if value="{{ isVendor }}" hint-placeholder-val="{{ true }}">
+          <div data-screen-label="Espace vendeur">
+            <div style="padding: 16px 20px 8px; display: flex; align-items: center; gap: 14px;">
+              <div style="width: 54px; height: 54px; border-radius: 14px; background: #E9F3EE; color: #1E7A4D; display: grid; place-items: center; font-size: 18px; font-weight: 700;">CB</div>
+              <div style="flex: 1;"><div style="display: flex; align-items: center; gap: 5px; font-size: 18px; font-weight: 700;">Coop. de Bouaké<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1E7A4D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></div><div style="font-size: 13px; color: #8A8A8A;">Vendeur vérifié · Bouaké</div></div>
+              <button onClick="{{ goBuyer }}" style="font-family: inherit; font-size: 12px; font-weight: 600; color: #1E7A4D; background: #E9F3EE; border: none; border-radius: 999px; padding: 8px 12px; cursor: pointer;">Côté achat</button>
+            </div>
+            <!-- KPI -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px 20px 4px;">
+              <div style="border: 1px solid #E8E8EA; border-radius: 12px; padding: 16px;"><div style="font-size: 12px; color: #8A8A8A;">Revenus (juin)</div><div style="font-size: 22px; font-weight: 700; margin-top: 2px;">2,4 M F</div><div style="font-size: 12px; font-weight: 600; color: #1E7A4D; margin-top: 2px;">+18% vs mai</div></div>
+              <div style="border: 1px solid #E8E8EA; border-radius: 12px; padding: 16px;"><div style="font-size: 12px; color: #8A8A8A;">Commandes</div><div style="font-size: 22px; font-weight: 700; margin-top: 2px;">37</div><div style="font-size: 12px; font-weight: 600; color: #B8801C; margin-top: 2px;">4 à préparer</div></div>
+            </div>
+            <!-- mini chart -->
+            <div style="margin: 12px 20px 4px; border: 1px solid #E8E8EA; border-radius: 12px; padding: 16px;">
+              <div style="font-size: 13px; font-weight: 600; margin-bottom: 14px;">Ventes · 7 derniers jours</div>
+              <div style="display: flex; align-items: flex-end; gap: 8px; height: 80px;">
+                <div style="flex: 1; height: 40%; background: #E9F3EE; border-radius: 5px;"></div>
+                <div style="flex: 1; height: 65%; background: #E9F3EE; border-radius: 5px;"></div>
+                <div style="flex: 1; height: 50%; background: #E9F3EE; border-radius: 5px;"></div>
+                <div style="flex: 1; height: 80%; background: #1E7A4D; border-radius: 5px;"></div>
+                <div style="flex: 1; height: 55%; background: #E9F3EE; border-radius: 5px;"></div>
+                <div style="flex: 1; height: 90%; background: #E9F3EE; border-radius: 5px;"></div>
+                <div style="flex: 1; height: 70%; background: #E9F3EE; border-radius: 5px;"></div>
+              </div>
+            </div>
+            <!-- commandes reçues -->
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 16px 20px 10px;"><span style="font-size: 16px; font-weight: 700;">Commandes reçues</span><button style="font-family: inherit; display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; color: #fff; background: #1E7A4D; border: none; border-radius: 999px; padding: 8px 12px; cursor: pointer;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Produit</button></div>
+            <div style="padding: 0 16px 6px;">
+              <sc-for list="{{ vendorOrders }}" as="o" hint-placeholder-count="2">
+                <div style="border: 1px solid #E8E8EA; border-radius: 14px; padding: 14px 16px; margin-bottom: 12px;">
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;"><span style="font-size: 13px; font-weight: 700;">{{ o.id }}</span><span style="font-size: 12px; font-weight: 600; color: {{ o.fg }}; background: {{ o.bg }}; border-radius: 999px; padding: 4px 10px;">{{ o.status }}</span></div>
+                  <div style="font-size: 14px; font-weight: 600;">{{ o.items }}</div>
+                  <div style="font-size: 12px; color: #8A8A8A; margin-top: 2px;">{{ o.buyer }}</div>
+                  <div style="display: flex; gap: 8px; margin-top: 12px;">
+                    <button style="flex: 1; font-family: inherit; font-size: 13px; font-weight: 600; color: #fff; background: #1E7A4D; border: none; border-radius: 9px; padding: 9px; cursor: pointer;">Accepter</button>
+                    <button style="flex: 1; font-family: inherit; font-size: 13px; font-weight: 600; color: #1A1A1A; background: #fff; border: 1px solid #DADADC; border-radius: 9px; padding: 9px; cursor: pointer;">Détails</button>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+            <!-- produits -->
+            <div style="font-size: 16px; font-weight: 700; padding: 12px 20px 10px;">Mes produits</div>
+            <div style="padding: 0 16px 16px;">
+              <sc-for list="{{ vendorProducts }}" as="p" hint-placeholder-count="3">
+                <div style="display: flex; align-items: center; gap: 12px; border: 1px solid #E8E8EA; border-radius: 12px; padding: 12px 14px; margin-bottom: 10px;">
+                  <div style="width: 48px; height: 48px; border-radius: 10px; background: #EFEFF0; display: grid; place-items: center; flex-shrink: 0;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C8C8CB" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></div>
+                  <div style="flex: 1;"><div style="font-size: 14px; font-weight: 600;">{{ p.name }}</div><div style="font-size: 12px; color: #8A8A8A;">Stock : {{ p.stock }} · {{ p.price }} F</div></div>
+                  <span style="font-size: 11px; font-weight: 600; color: {{ p.fg }}; background: {{ p.bg }}; border-radius: 6px; padding: 4px 8px;">{{ p.status }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- ============ MESSAGERIE (liste) ============ -->
+        <sc-if value="{{ isMessages }}" hint-placeholder-val="{{ true }}">
+          <div data-screen-label="Messagerie">
+            <div style="padding: 14px 20px 10px;"><div style="font-size: 24px; font-weight: 700;">Messages</div></div>
+            <div style="padding: 0 16px;">
+              <sc-for list="{{ conversations }}" as="c" hint-placeholder-count="3">
+                <div onClick="{{ goThread }}" style="display: flex; align-items: center; gap: 12px; padding: 14px 8px; border-bottom: 1px solid #F4F4F5; cursor: pointer;">
+                  <div style="width: 50px; height: 50px; border-radius: 50%; background: #E9F3EE; color: #1E7A4D; display: grid; place-items: center; font-weight: 700; flex-shrink: 0;">{{ c.initials }}</div>
+                  <div style="flex: 1; min-width: 0;">
+                    <div style="display: flex; align-items: center; gap: 5px;"><span style="font-size: 15px; font-weight: 600;">{{ c.name }}</span><sc-if value="{{ c.verified }}" hint-placeholder-val="{{ true }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#1E7A4D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></sc-if></div>
+                    <div style="font-size: 13px; color: #8A8A8A; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ c.last }}</div>
+                  </div>
+                  <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 5px; flex-shrink: 0;">
+                    <span style="font-size: 12px; color: #9A9A9A;">{{ c.time }}</span>
+                    <sc-if value="{{ c.hasUnread }}" hint-placeholder-val="{{ true }}"><span style="min-width: 20px; height: 20px; padding: 0 6px; background: #1E7A4D; color: #fff; border-radius: 999px; font-size: 11px; font-weight: 700; display: grid; place-items: center;">{{ c.unread }}</span></sc-if>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- ============ FIL DE DISCUSSION ============ -->
+        <sc-if value="{{ isThread }}" hint-placeholder-val="{{ true }}">
+          <div data-screen-label="Fil de discussion" style="min-height: 100%; display: flex; flex-direction: column;">
+            <div style="position: sticky; top: 0; background: #fff; z-index: 6; display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-bottom: 1px solid #F0F0F1;">
+              <button onClick="{{ goMessages }}" style="width: 40px; height: 40px; border-radius: 50%; border: none; background: #F2F2F3; display: grid; place-items: center; cursor: pointer;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+              <div style="width: 38px; height: 38px; border-radius: 50%; background: #E9F3EE; color: #1E7A4D; display: grid; place-items: center; font-weight: 700; font-size: 14px;">CB</div>
+              <div style="flex: 1;"><div style="display: flex; align-items: center; gap: 4px; font-size: 15px; font-weight: 600;">Coop. de Bouaké<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#1E7A4D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></div><div style="font-size: 12px; color: #1E7A4D;">En ligne</div></div>
+            </div>
+            <div style="flex: 1; padding: 16px; display: flex; flex-direction: column; gap: 8px; background: #FAFAFB;">
+              <div style="align-self: center; font-size: 12px; color: #9A9A9A; background: #fff; border: 1px solid #F0F0F1; border-radius: 999px; padding: 4px 12px; margin-bottom: 4px;">Aujourd'hui</div>
+              <sc-for list="{{ threadMessages }}" as="m" hint-placeholder-count="4">
+                <div style="align-self: {{ m.align }}; max-width: 78%; background: {{ m.bg }}; color: {{ m.color }}; font-size: 14px; line-height: 1.45; padding: 10px 14px; border-radius: {{ m.radius }};">{{ m.text }}<div style="font-size: 10px; opacity: 0.65; margin-top: 4px; text-align: right;">{{ m.time }}</div></div>
+              </sc-for>
+            </div>
+            <div style="padding: 10px 14px; border-top: 1px solid #F0F0F1; background: #fff; display: flex; align-items: center; gap: 10px;">
+              <div style="flex: 1; background: #F2F2F3; border: 1px solid #E8E8EA; border-radius: 999px; padding: 11px 16px; font-size: 14px; color: #9A9A9A;">Écrire un message…</div>
+              <button style="width: 42px; height: 42px; border-radius: 50%; background: #1E7A4D; border: none; display: grid; place-items: center; cursor: pointer; flex-shrink: 0;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></button>
+            </div>
+          </div>
+        </sc-if>
+
+      </div>
+
+      <!-- Bottom nav -->
+      <sc-if value="{{ showNav }}" hint-placeholder-val="{{ true }}">
+        <div style="flex-shrink: 0; display: flex; justify-content: space-around; padding: 8px 6px 22px; border-top: 1px solid #F0F0F1; background: #fff;">
+          <button onClick="{{ goHome }}" style="font-family: inherit; display: flex; flex-direction: column; align-items: center; gap: 4px; background: none; border: none; cursor: pointer; color: {{ cHome }}; padding: 4px 12px;"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span style="font-size: 10px; font-weight: 600;">Accueil</span></button>
+          <button onClick="{{ goSearch }}" style="font-family: inherit; display: flex; flex-direction: column; align-items: center; gap: 4px; background: none; border: none; cursor: pointer; color: {{ cSearch }}; padding: 4px 12px;"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span style="font-size: 10px; font-weight: 600;">Recherche</span></button>
+          <button onClick="{{ goCart }}" style="font-family: inherit; display: flex; flex-direction: column; align-items: center; gap: 4px; background: none; border: none; cursor: pointer; color: {{ cCart }}; padding: 4px 12px; position: relative;"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg><span style="position: absolute; top: 0; right: 10px; min-width: 16px; height: 16px; background: #C24A1E; color: #fff; border-radius: 999px; font-size: 10px; font-weight: 700; display: grid; place-items: center; padding: 0 4px;">3</span><span style="font-size: 10px; font-weight: 600;">Panier</span></button>
+          <button onClick="{{ goMessages }}" style="font-family: inherit; display: flex; flex-direction: column; align-items: center; gap: 4px; background: none; border: none; cursor: pointer; color: {{ cMsg }}; padding: 4px 12px;"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A5 5 0 0 1 4 12.5a5 5 0 0 1 4.5-3 4 4 0 0 1 7 0 5 5 0 0 1 4.5 3A5 5 0 0 1 16 20"/></svg><span style="font-size: 10px; font-weight: 600;">Messages</span></button>
+          <button onClick="{{ goBuyer }}" style="font-family: inherit; display: flex; flex-direction: column; align-items: center; gap: 4px; background: none; border: none; cursor: pointer; color: {{ cAcct }}; padding: 4px 12px;"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg><span style="font-size: 10px; font-weight: 600;">Compte</span></button>
+        </div>
+      </sc-if>
+
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { screen: 'login', prev: 'home', authMode: 'login', qty: 10, delivery: 'delivery', payment: 'orange' };
+
+  nav(screen) { this.setState(s => ({ prev: s.screen, screen })); }
+
+  renderVals() {
+    const s = this.state.screen;
+    const go = (sc) => () => this.nav(sc);
+
+    const screenLabels = { login:'Authentification', home:'Accueil', search:'Liste produits', product:'Fiche produit', cart:'Panier', checkout:'Tunnel de commande', confirm:'Confirmation', buyer:'Espace acheteur', vendor:'Espace vendeur', messages:'Messagerie', thread:'Fil de discussion' };
+
+    const jump = [
+      ['Authentification','login'],['Accueil','home'],['Liste produits','search'],['Fiche produit','product'],['Panier','cart'],['Commande','checkout'],['Confirmation','confirm'],['Espace acheteur','buyer'],['Espace vendeur','vendor'],['Messagerie','messages'],['Discussion','thread']
+    ];
+    const jumpNav = jump.map(([label, sc]) => ({ label, go: go(sc) }));
+
+    const products = [
+      { name:'Igname Kponan', vendor:'Coop. de Bouaké', verified:true, price:'8 500', unitShort:'sac', badge:'-15%', bt:'promo' },
+      { name:'Plantain Corne', vendor:'Agnibilékrou', verified:false, price:'6 000', unitShort:'régime', badge:'Précommande', bt:'pre' },
+      { name:'Tomate fraîche', vendor:'Grossiste Adjamé', verified:true, price:'12 000', unitShort:'cageot', badge:'En stock', bt:'stock' },
+      { name:'Oignon violet', vendor:'Korhogo', verified:true, price:'18 000', unitShort:'sac', badge:'', bt:'' },
+      { name:'Manioc frais', vendor:'Coop. de Daloa', verified:false, price:'5 500', unitShort:'sac', badge:'-10%', bt:'promo' },
+      { name:'Riz local', vendor:'Gagnoa', verified:true, price:'22 000', unitShort:'sac', badge:'', bt:'' },
+    ].map(p => {
+      const map = { promo:['#C24A1E','#FBF3E9'], pre:['#3A5A78','#EAF0F5'], stock:['#1E7A4D','#E9F3EE'] };
+      const c = map[p.bt] || ['',''];
+      return { ...p, hasBadge: !!p.badge, badgeFg: c[0], badgeBg: c[1] };
+    });
+
+    const categories = [
+      { name:'Tubercules' }, { name:'Légumes' }, { name:'Céréales' }, { name:'Fruits' }, { name:'Légumineuses' }, { name:'Épices' }
+    ];
+
+    const priceTiers = [
+      { range:'1 – 5 sacs', price:'8 500 F', active:false },
+      { range:'6 – 20 sacs', price:'7 500 F', active:false },
+      { range:'21+ sacs', price:'6 500 F', active:true },
+    ].map(t => ({ ...t, bg: t.active ? '#E9F3EE' : '#fff', fg: t.active ? '#1E7A4D' : '#565656', fw: t.active ? 700 : 500 }));
+
+    const cartGroups = [
+      { vendor:'Coop. de Bouaké', verified:true, subtotal:'75 000', items:[ { name:'Igname Kponan', unit:'sac · 25 kg', qty:10, price:'75 000' } ] },
+      { vendor:'Grossiste Adjamé', verified:true, subtotal:'54 000', items:[ { name:'Tomate fraîche', unit:'cageot · 20 kg', qty:3, price:'36 000' }, { name:'Piment frais', unit:'cageot · 10 kg', qty:2, price:'18 000' } ] },
+    ];
+
+    const opDefs = [
+      { id:'orange', name:'Orange Money', short:'OM', chipBg:'#FF7900', chipFg:'#fff' },
+      { id:'mtn', name:'MTN MoMo', short:'MTN', chipBg:'#FFCC00', chipFg:'#1A1A1A' },
+      { id:'moov', name:'Moov Money', short:'Moov', chipBg:'#0066B3', chipFg:'#fff' },
+      { id:'wave', name:'Wave', short:'Wave', chipBg:'#1DC3F0', chipFg:'#fff' },
+    ];
+    const operators = opDefs.map(o => {
+      const sel = this.state.payment === o.id;
+      return { ...o, select: () => this.setState({ payment: o.id }),
+        border: sel ? '#1E7A4D' : '#E8E8EA', bg: sel ? '#E9F3EE' : '#fff',
+        radio: sel ? '#1E7A4D' : '#DADADC', dot: sel ? '#1E7A4D' : 'transparent' };
+    });
+
+    const buyerOrders = [
+      { id:'CMD-2041', vendor:'Coop. de Bouaké', items:'Igname Kponan · 10 sacs', total:'75 000', date:'14 juin', status:'Expédiée', st:'shipped' },
+      { id:'CMD-2038', vendor:'Grossiste Adjamé', items:'Tomate fraîche · 3 cageots', total:'36 000', date:'9 juin', status:'Livrée', st:'done' },
+      { id:'CMD-2031', vendor:'Korhogo', items:'Oignon violet · 2 sacs', total:'36 000', date:'7 juin', status:'En préparation', st:'prep' },
+    ].map(o => {
+      const m = { shipped:['#3A5A78','#EAF0F5'], done:['#1E7A4D','#E9F3EE'], prep:['#B8801C','#FBF3E9'] }[o.st];
+      return { ...o, fg: m[0], bg: m[1] };
+    });
+
+    const vendorOrders = [
+      { id:'CMD-2041', buyer:'Restaurant Le Baoulé', items:'Igname Kponan · 10 sacs', total:'75 000', status:'À préparer', st:'new' },
+      { id:'CMD-2040', buyer:'Mariam K. · revendeuse', items:'Igname Kponan · 4 sacs', total:'30 000', status:'Expédiée', st:'shipped' },
+    ].map(o => {
+      const m = { new:['#B8801C','#FBF3E9'], shipped:['#3A5A78','#EAF0F5'] }[o.st];
+      return { ...o, fg: m[0], bg: m[1] };
+    });
+
+    const vendorProducts = [
+      { name:'Igname Kponan', stock:'120 sacs', price:'8 500', status:'Publié', st:'ok' },
+      { name:'Manioc frais', stock:'60 sacs', price:'5 500', status:'Publié', st:'ok' },
+      { name:'Banane douce', stock:'0', price:'7 000', status:'Rupture', st:'out' },
+    ].map(p => {
+      const m = { ok:['#1E7A4D','#E9F3EE'], out:['#C2453A','#FBECEA'] }[p.st];
+      return { ...p, fg: m[0], bg: m[1] };
+    });
+
+    const conversations = [
+      { initials:'CB', name:'Coop. de Bouaké', verified:true, last:'À ce volume, 7 500 F le sac. Soit 75 000 F.', time:'10:24', unread:2 },
+      { initials:'GA', name:'Grossiste Adjamé', verified:true, last:'Le cageot de tomate est à 11 500 en gros.', time:'Hier', unread:0 },
+      { initials:'KO', name:'Korhogo Oignons', verified:false, last:'Merci pour votre commande !', time:'Lun', unread:0 },
+    ].map(c => ({ ...c, hasUnread: c.unread > 0, goThread: go('thread') }));
+
+    const tm = [
+      { me:false, text:"Bonjour, l'igname Kponan est-elle disponible en 10 sacs ?", time:'10:18' },
+      { me:true, text:'Bonjour ! Oui, 120 sacs en stock. Livraison sous 48h sur Abidjan.', time:'10:21' },
+      { me:false, text:'Parfait. Quel est le prix pour 10 sacs ?', time:'10:22' },
+      { me:true, text:'À ce volume, 7 500 F le sac au lieu de 8 500. Soit 75 000 F.', time:'10:24' },
+    ];
+    const threadMessages = tm.map(m => ({ text:m.text, time:m.time,
+      align: m.me ? 'flex-end' : 'flex-start',
+      bg: m.me ? '#1E7A4D' : '#fff',
+      color: m.me ? '#fff' : '#1A1A1A',
+      radius: m.me ? '16px 16px 4px 16px' : '16px 16px 16px 4px' }));
+
+    const del = this.state.delivery === 'delivery';
+    const tab = { home:'home', search:'search', cart:'cart', messages:'messages', buyer:'account', vendor:'account' }[s] || '';
+    const nc = (t) => tab === t ? '#1E7A4D' : '#9A9A9A';
+
+    const isReg = this.state.authMode === 'register';
+
+    return {
+      screenLabel: screenLabels[s] || '',
+      jumpNav, products, categories, priceTiers, cartGroups, operators,
+      buyerOrders, vendorOrders, vendorProducts, conversations, threadMessages,
+
+      isLogin: s==='login', isHome: s==='home', isSearch: s==='search', isProduct: s==='product',
+      isCart: s==='cart', isCheckout: s==='checkout', isConfirm: s==='confirm', isBuyer: s==='buyer',
+      isVendor: s==='vendor', isMessages: s==='messages', isThread: s==='thread',
+
+      showNav: ['home','search','cart','messages','buyer','vendor'].includes(s),
+      pageBg: ['confirm'].includes(s) ? '#fff' : '#fff',
+      cHome: nc('home'), cSearch: nc('search'), cCart: nc('cart'), cMsg: nc('messages'), cAcct: nc('account'),
+
+      // auth
+      isRegister: isReg, isLoginMode: !isReg,
+      authCta: isReg ? 'Créer mon compte' : 'Se connecter',
+      loginTabFg: isReg ? '#8A8A8A' : '#1A1A1A', loginTabBg: isReg ? 'transparent' : '#fff',
+      regTabFg: isReg ? '#1A1A1A' : '#8A8A8A', regTabBg: isReg ? '#fff' : 'transparent',
+      setLoginMode: () => this.setState({ authMode: 'login' }),
+      setRegisterMode: () => this.setState({ authMode: 'register' }),
+
+      // product qty
+      qty: this.state.qty,
+      qtyTotal: (this.state.qty * 8500).toLocaleString('fr-FR'),
+      incQty: () => this.setState(st => ({ qty: st.qty + 1 })),
+      decQty: () => this.setState(st => ({ qty: Math.max(1, st.qty - 1) })),
+
+      // checkout delivery
+      delBorder: del ? '#1E7A4D' : '#E8E8EA', delBg: del ? '#E9F3EE' : '#fff', delIcon: del ? '#1E7A4D' : '#6B6B6B',
+      pickBorder: del ? '#E8E8EA' : '#1E7A4D', pickBg: del ? '#fff' : '#E9F3EE', pickIcon: del ? '#6B6B6B' : '#1E7A4D',
+      setDeliveryMode: () => this.setState({ delivery: 'delivery' }),
+      setPickupMode: () => this.setState({ delivery: 'pickup' }),
+      deliveryFee: del ? '4 000 F' : 'Gratuit',
+      checkoutTotal: del ? '133 000 F' : '129 000 F',
+
+      // nav handlers
+      goHome: go('home'), goSearch: go('search'), goProduct: go('product'), goCart: go('cart'),
+      goCheckout: go('checkout'), placeOrder: go('confirm'), goBuyer: go('buyer'), goVendor: go('vendor'),
+      goMessages: go('messages'), goThread: go('thread'), goBuyerOrder: go('buyer'),
+      goBack: () => this.nav(this.state.prev),
+      openFilters: () => {},
+    };
+  }
+}
+</script>
+</body>
+</html>
