@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-vivrio: #1E7A4D;
+  --color-vivrio-hover: #176039;
+  --color-vivrio-active: #114A2C;
+  --color-vivrio-tint: #E9F3EE;
+  --color-vivrio-soft: #8FCBAB;
+  --color-ink: #1A1A1A;
+  --color-text2: #565656;
+  --color-muted: #8A8A8A;
+  --color-border: #E8E8EA;
+  --color-bg: #F7F7F8;
+  --color-surface: #FFFFFF;
+  --color-promo: #C24A1E;
+  --color-promo-bg: #FBF3E9;
+  --color-warning: #B8801C;
+  --color-warning-bg: #FBF3E9;
+  --color-shipped: #3A5A78;
+  --color-shipped-bg: #EAF0F5;
+  --color-error: #C2453A;
+  --color-error-bg: #FBECEA;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-bg);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+input, button, select, textarea {
+  font-family: inherit;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
